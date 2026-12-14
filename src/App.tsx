@@ -154,205 +154,205 @@ const questions: QuizQuestion[] = [
   {
     id: 'psych-thinking',
     eyebrow: 'PSIKOTES 01 / Pola berpikir',
-    title: 'Saat mendapat tugas baru yang belum pernah Anda lakukan, apa yang paling mungkin Anda lakukan?',
-    description: 'Pilih kecenderungan yang paling sering muncul dalam diri Anda. Ini adalah refleksi ringan, bukan diagnosis psikologis.',
+    title: 'Ketika mendapat tugas baru, apa yang biasanya Anda lakukan?',
+    description: 'Pilih jawaban yang paling mirip dengan kebiasaan Anda. Ini hanya refleksi ringan, bukan tes psikologi.',
     options: [
-      { id: 'step-by-step', label: 'Menyusun langkah kecil lalu mengerjakannya satu per satu', detail: 'Anda nyaman dengan struktur, konsistensi, dan progres yang jelas', icon: Target, scores: { bkc: 3, taekwondo: 3, gahaki: 3, pskm: 3, pspspb: 3, psm: 2, menwa: 5, pramuka: 3 } },
-      { id: 'understand', label: 'Mencari sudut pandang dan memahami konteks sebelum mengambil kesimpulan', detail: 'Anda cenderung melihat gambaran besar sebelum mengambil kesimpulan', icon: Brain, scores: { lpik: 5, pupq: 4, wsc: 4, suaka: 2 } },
-      { id: 'invent', label: 'Membuat ide dan mencoba cara yang belum biasa', detail: 'Anda berkembang saat diberi ruang untuk bereksperimen', icon: Lightbulb, scores: { likm: 6, srd: 5, teater: 2 } },
-      { id: 'together', label: 'Mengajak orang lain berdiskusi atau bergerak bersama', detail: 'Anda menemukan energi dari kolaborasi dan hubungan yang dekat', icon: Users, scores: { ldm: 3, wsc: 4, fabbis: 3, ivmu: 3, liga: 3, psm: 2, pramuka: 5, 'ksr-pmi': 4, kopma: 3 } },
+      { id: 'step-by-step', label: 'Mengerjakan sedikit demi sedikit dengan tertib', detail: 'Anda lebih nyaman bekerja dengan cara yang teratur', icon: Target, scores: { bkc: 3, taekwondo: 3, gahaki: 3, pskm: 3, pspspb: 3, psm: 2, menwa: 5, pramuka: 3 } },
+      { id: 'understand', label: 'Mencari tahu lebih dulu sebelum menyimpulkan', detail: 'Anda suka memahami keadaan sebelum bertindak', icon: Brain, scores: { lpik: 5, pupq: 4, wsc: 4, suaka: 2 } },
+      { id: 'invent', label: 'Mencoba cara baru yang berbeda dari biasanya', detail: 'Anda senang bereksperimen dengan ide-ide baru', icon: Lightbulb, scores: { likm: 6, srd: 5, teater: 2 } },
+      { id: 'together', label: 'Bekerja sama dan berdiskusi dengan teman', detail: 'Anda bersemangat saat mengerjakan sesuatu bersama', icon: Users, scores: { ldm: 3, wsc: 4, fabbis: 3, ivmu: 3, liga: 3, psm: 2, pramuka: 5, 'ksr-pmi': 4, kopma: 3 } },
     ],
   },
   {
     id: 'psych-energy',
     eyebrow: 'PSIKOTES 02 / Sumber energi',
-    title: 'Dalam kegiatan kampus, situasi seperti apa yang paling meningkatkan semangat Anda?',
-    description: 'Bayangkan Anda sedang mengikuti kegiatan pengenalan kampus bersama mahasiswa baru lainnya.',
+    title: 'Kegiatan seperti apa yang membuat Anda bersemangat?',
+    description: 'Bayangkan Anda sedang mengikuti kegiatan pengenalan kampus bersama mahasiswa baru lain.',
     options: [
-      { id: 'welcome', label: 'Berinteraksi dan membuat orang merasa diterima', detail: 'Anda peka pada suasana dan senang membangun koneksi', icon: Handshake, scores: { ldm: 4, wsc: 5, psm: 3, lpb: 2 } },
-      { id: 'observe', label: 'Mengamati detail lalu mengubahnya menjadi cerita', detail: 'Anda tertarik pada momen, sudut pandang, dan hal yang sering terlewat', icon: Camera, scores: { suaka: 6, srd: 3, wsc: 2 } },
-      { id: 'move', label: 'Bergerak aktif dengan target yang jelas', detail: 'Anda menikmati ritme yang cepat, latihan, dan tantangan nyata', icon: Dumbbell, scores: { fabbis: 4, ivmu: 4, liga: 4, perbama: 4 } },
-      { id: 'explore', label: 'Mencoba hal baru di luar rutinitas', detail: 'Rasa ingin tahu Anda berkembang ketika berada di lingkungan yang berbeda', icon: Mountain, scores: { mahapeka: 6, tadjimalela: 2, likm: 2 } },
+      { id: 'welcome', label: 'Bertemu dan mengobrol dengan orang baru', detail: 'Anda mudah membuat orang merasa nyaman', icon: Handshake, scores: { ldm: 4, wsc: 5, psm: 3, lpb: 2 } },
+      { id: 'observe', label: 'Memperhatikan detail lalu menuangkannya menjadi cerita', detail: 'Anda teliti dan suka mencatat hal-hal menarik', icon: Camera, scores: { suaka: 6, srd: 3, wsc: 2 } },
+      { id: 'move', label: 'Bergerak aktif dengan kegiatan yang sibuk', detail: 'Anda senang aktivitas yang energik', icon: Dumbbell, scores: { fabbis: 4, ivmu: 4, liga: 4, perbama: 4 } },
+      { id: 'explore', label: 'Mencoba hal baru yang belum pernah dilakukan', detail: 'Anda penasaran dan suka petualangan', icon: Mountain, scores: { mahapeka: 6, tadjimalela: 2, likm: 2 } },
     ],
   },
   {
     id: 'psych-decision',
     eyebrow: 'PSIKOTES 03 / Cara memilih',
-    title: 'Saat memilih di antara beberapa peluang, aspek apa yang biasanya paling Anda pertimbangkan?',
-    description: 'Tidak perlu berpikir terlalu lama. Pilih jawaban yang paling menggambarkan kecenderungan Anda.',
+    title: 'Saat harus memilih, apa yang paling Anda pertimbangkan?',
+    description: 'Tidak perlu berpikir lama. Pilih yang paling dekat dengan diri Anda.',
     options: [
-      { id: 'meaning', label: 'Nilai dan makna yang dapat diperoleh', detail: 'Anda ingin pilihan yang diambil selaras dengan keyakinan dan tujuan hidup', icon: Heart, scores: { ldm: 4, pupq: 4, lpik: 4, mahapeka: 2 } },
-      { id: 'information', label: 'Informasi, bukti, dan hal yang bisa dipelajari', detail: 'Anda menikmati proses memahami sesuatu secara mendalam', icon: BookOpen, scores: { lpik: 5, suaka: 3, wsc: 3, lpb: 2 } },
-      { id: 'opportunity', label: 'Ruang untuk mencipta dan mengembangkan ide', detail: 'Anda tertarik pada kemungkinan baru dan hasil yang bisa dibuat', icon: Sparkles, scores: { likm: 6, srd: 5, teater: 2 } },
-      { id: 'challenge', label: 'Tantangan yang bisa menguji kemampuan', detail: 'Anda terdorong oleh target, keberanian, dan kesempatan berprestasi', icon: Trophy, scores: { bkc: 4, taekwondo: 4, gahaki: 4, pskm: 4, pspspb: 4, fabbis: 3, ivmu: 3, liga: 3 } },
+      { id: 'meaning', label: 'Nilai kebaikan dan manfaatnya', detail: 'Anda ingin pilihan yang sesuai dengan keyakinan', icon: Heart, scores: { ldm: 4, pupq: 4, lpik: 4, mahapeka: 2 } },
+      { id: 'information', label: 'Banyaknya hal yang bisa dipelajari', detail: 'Anda senang memahami sesuatu secara mendalam', icon: BookOpen, scores: { lpik: 5, suaka: 3, wsc: 3, lpb: 2 } },
+      { id: 'opportunity', label: 'Kesempatan mencipta dan berkreasi', detail: 'Anda tertarik membuat sesuatu yang baru', icon: Sparkles, scores: { likm: 6, srd: 5, teater: 2 } },
+      { id: 'challenge', label: 'Tingkat tantangannya', detail: 'Anda termotivasi oleh target dan prestasi', icon: Trophy, scores: { bkc: 4, taekwondo: 4, gahaki: 4, pskm: 4, pspspb: 4, fabbis: 3, ivmu: 3, liga: 3 } },
     ],
   },
   {
     id: 'psych-challenge',
     eyebrow: 'PSIKOTES 04 / Respons menghadapi tantangan',
-    title: 'Ketika menghadapi situasi yang menantang, bagaimana kecenderungan Anda?',
-    description: 'Tidak ada tipe yang lebih baik. Setiap kecenderungan bisa menjadi kekuatan di UKM yang berbeda.',
+    title: 'Saat menghadapi hal yang sulit, apa yang Anda lakukan?',
+    description: 'Tidak ada jawaban yang lebih baik. Setiap orang berbeda, dan perbedaan itu menjadi kekuatan di UKM yang berbeda pula.',
     options: [
-      { id: 'consistent', label: 'Tetap berlatih dan memperbaiki diri sedikit demi sedikit', detail: 'Anda meyakini bahwa hasil yang baik dibangun melalui kebiasaan yang konsisten', icon: RotateCcw, scores: { bkc: 5, taekwondo: 5, gahaki: 5, pskm: 5, pspspb: 5, perbama: 2, menwa: 6, pramuka: 3 } },
-      { id: 'communicate', label: 'Mencari teman bicara dan membangun dukungan', detail: 'Anda berkembang optimal ketika dapat berbagi peran dan saling memberikan dukungan', icon: Users, scores: { ldm: 3, wsc: 5, psm: 3, fabbis: 3, ivmu: 3, liga: 3, pramuka: 4, 'ksr-pmi': 5, kopma: 3 } },
-      { id: 'analyze', label: 'Menjaga tenang, mengamati, lalu menyusun strategi', detail: 'Anda nyaman menggunakan pemahaman sebelum bertindak', icon: Brain, scores: { lpik: 5, pupq: 4, suaka: 3, wsc: 3 } },
-      { id: 'face-it', label: 'Menghadapinya langsung dengan keberanian', detail: 'Anda memperoleh banyak pengalaman ketika berani keluar dari zona nyaman', icon: ShieldCheck, scores: { mahapeka: 4, bkc: 4, taekwondo: 4, gahaki: 4, pskm: 4, pspspb: 4, teater: 2, menwa: 5 } },
+      { id: 'consistent', label: 'Tetap berlatih dan tidak menyerah', detail: 'Anda percaya hasil baik datang dari kebiasaan rutin', icon: RotateCcw, scores: { bkc: 5, taekwondo: 5, gahaki: 5, pskm: 5, pspspb: 5, perbama: 2, menwa: 6, pramuka: 3 } },
+      { id: 'communicate', label: 'Bercerita dan meminta dukungan teman', detail: 'Anda merasa kuat ketika bersama orang lain', icon: Users, scores: { ldm: 3, wsc: 5, psm: 3, fabbis: 3, ivmu: 3, liga: 3, pramuka: 4, 'ksr-pmi': 5, kopma: 3 } },
+      { id: 'analyze', label: 'Menenangkan diri lalu menyusun rencana', detail: 'Anda berpikir dahulu sebelum bertindak', icon: Brain, scores: { lpik: 5, pupq: 4, suaka: 3, wsc: 3 } },
+      { id: 'face-it', label: 'Menghadapinya langsung dengan berani', detail: 'Anda tidak takut keluar dari zona nyaman', icon: ShieldCheck, scores: { mahapeka: 4, bkc: 4, taekwondo: 4, gahaki: 4, pskm: 4, pspspb: 4, teater: 2, menwa: 5 } },
     ],
   },
   {
     id: 'psych-lead',
     eyebrow: 'PSIKOTES 05 / Gaya mengambil peran',
-    title: 'Ketika kelompok belum memiliki ketua dan kegiatan harus segera berjalan, apa yang Anda lakukan?',
-    description: 'Bayangkan situasi kepanitiaan atau tugas kelompok di awal perkuliahan.',
+    title: 'Jika kelompok belum punya ketua, apa yang Anda lakukan?',
+    description: 'Bayangkan suasana tugas kelompok di awal kuliah.',
     options: [
-      { id: 'take-lead', label: 'Mengambil inisiatif dan mengarahkan langkah awal', detail: 'Anda nyaman memikul tanggung jawab dan mengambil keputusan', icon: Trophy, scores: { menwa: 6, kopma: 5, pramuka: 4, likm: 3, ldm: 2 } },
-      { id: 'divide', label: 'Mengusulkan pembagian tugas yang jelas', detail: 'Anda melihat kekuatan setiap orang lalu menyusun perannya', icon: Target, scores: { pramuka: 5, wsc: 4, kopma: 4, fabbis: 2, ivmu: 2 } },
-      { id: 'support', label: 'Mendukung dari belakang dan menjalankan peran dengan baik', detail: 'Anda andal dalam pelaksanaan dan konsisten pada tugas Anda', icon: RotateCcw, scores: { bkc: 4, taekwondo: 4, psm: 3, gahaki: 3, pskm: 3, pspspb: 3, liga: 2 } },
-      { id: 'align', label: 'Memastikan seluruh anggota saling memahami lebih dulu', detail: 'Anda menjaga kekompakan sebelum kegiatan dimulai', icon: Heart, scores: { ldm: 4, lpik: 3, wsc: 4, 'ksr-pmi': 4, lpb: 2 } },
+      { id: 'take-lead', label: 'Mengambil inisiatif untuk memimpin', detail: 'Anda nyaman memikul tanggung jawab', icon: Trophy, scores: { menwa: 6, kopma: 5, pramuka: 4, likm: 3, ldm: 2 } },
+      { id: 'divide', label: 'Mengusulkan pembagian tugas', detail: 'Anda pandai menyesuaikan peran setiap orang', icon: Target, scores: { pramuka: 5, wsc: 4, kopma: 4, fabbis: 2, ivmu: 2 } },
+      { id: 'support', label: 'Membantu dari belakang dengan sungguh-sungguh', detail: 'Anda andal dalam menjalankan tugas', icon: RotateCcw, scores: { bkc: 4, taekwondo: 4, psm: 3, gahaki: 3, pskm: 3, pspspb: 3, liga: 2 } },
+      { id: 'align', label: 'Mengajak semua anggota berbicara lebih dulu', detail: 'Anda menjaga suasana tetap rukun', icon: Heart, scores: { ldm: 4, lpik: 3, wsc: 4, 'ksr-pmi': 4, lpb: 2 } },
     ],
   },
   {
     id: 'psych-rhythm',
     eyebrow: 'PSIKOTES 06 / Ritme kegiatan',
-    title: 'Ritme kegiatan seperti apa yang paling nyaman bagi Anda?',
-    description: 'Setiap UKM memiliki ritme yang berbeda. Pilih yang paling sesuai dengan gaya hidup Anda.',
+    title: 'Jadwal kegiatan seperti apa yang paling cocok untuk Anda?',
+    description: 'Setiap UKM punya jadwal yang berbeda-beda. Pilih yang paling pas untuk Anda.',
     options: [
-      { id: 'structured', label: 'Terjadwal rutin dengan aturan yang jelas', detail: 'Struktur dan kedisiplinan membuat Anda lebih fokus', icon: ShieldCheck, scores: { menwa: 6, bkc: 4, taekwondo: 4, gahaki: 3, pskm: 3, pspspb: 3, psm: 2 } },
-      { id: 'flexible', label: 'Fleksibel dan dapat dikerjakan kapan saja', detail: 'Anda bekerja optimal dengan ruang dan waktu yang bebas', icon: Lightbulb, scores: { likm: 5, srd: 4, suaka: 4, lpik: 3, lpb: 3 } },
-      { id: 'intense', label: 'Padat, aktif, dan penuh latihan fisik', detail: 'Anda justru semakin bersemangat ketika jadwal penuh gerak', icon: Dumbbell, scores: { fabbis: 5, ivmu: 5, liga: 5, perbama: 4, mahapeka: 3 } },
-      { id: 'moderate', label: 'Santai dengan frekuensi yang wajar', detail: 'Anda menyisipkan kegiatan tanpa mengabaikan studi utama', icon: Brain, scores: { pupq: 4, wsc: 3, lpik: 3, ldm: 3, 'ksr-pmi': 3, pramuka: 3 } },
+      { id: 'structured', label: 'Rutin dengan jadwal dan aturan yang jelas', detail: 'Anda lebih fokus dengan aturan yang jelas', icon: ShieldCheck, scores: { menwa: 6, bkc: 4, taekwondo: 4, gahaki: 3, pskm: 3, pspspb: 3, psm: 2 } },
+      { id: 'flexible', label: 'Bebas, bisa dikerjakan kapan saja', detail: 'Anda nyaman dengan waktu yang luwes', icon: Lightbulb, scores: { likm: 5, srd: 4, suaka: 4, lpik: 3, lpb: 3 } },
+      { id: 'intense', label: 'Padat dan banyak gerak', detail: 'Anda makin bersemangat saat jadwal penuh', icon: Dumbbell, scores: { fabbis: 5, ivmu: 5, liga: 5, perbama: 4, mahapeka: 3 } },
+      { id: 'moderate', label: 'Santai, tidak terlalu sering', detail: 'Anda ingin kegiatan tidak mengganggu kuliah', icon: Brain, scores: { pupq: 4, wsc: 3, lpik: 3, ldm: 3, 'ksr-pmi': 3, pramuka: 3 } },
     ],
   },
   {
     id: 'weekend',
     eyebrow: 'MINAT 07 / Cara mengisi energi',
-    title: 'Saat akhir pekan tiba, aktivitas apa yang paling meningkatkan antusiasme Anda?',
-    description: 'Pilih pernyataan yang paling menggambarkan diri Anda saat ini. Tidak ada jawaban benar atau salah.',
+    title: 'Di akhir pekan, apa yang paling Anda sukai?',
+    description: 'Pilih kegiatan yang paling menggambarkan diri Anda. Tidak ada jawaban benar atau salah.',
     options: [
-      { id: 'spiritual', label: 'Mengikuti kajian atau memperdalam ilmu agama', detail: 'Mencari ruang untuk bertumbuh secara batin dan intelektual', icon: BookOpen, scores: { ldm: 5, pupq: 6, lpik: 6 } },
-      { id: 'create', label: 'Membuat karya atau mencoba ide baru', detail: 'Mendesain, menulis, membuat konten, atau membangun sesuatu', icon: Lightbulb, scores: { likm: 6, srd: 6, suaka: 3 } },
-      { id: 'sport', label: 'Bergerak, latihan, atau berlatih bersama tim', detail: 'Menikmati aktivitas yang menjaga kebugaran dan membangun kebersamaan', icon: Trophy, scores: { fabbis: 5, ivmu: 5, liga: 5, perbama: 5 } },
-      { id: 'outdoor', label: 'Pergi ke tempat terbuka dan menjelajah', detail: 'Menghirup udara segar, melihat alam, dan mencoba pengalaman baru', icon: Mountain, scores: { mahapeka: 8, tadjimalela: 2 } },
+      { id: 'spiritual', label: 'Mengikuti kajian agama', detail: 'Anda ingin makin dekat dengan ilmu agama', icon: BookOpen, scores: { ldm: 5, pupq: 6, lpik: 6 } },
+      { id: 'create', label: 'Membuat karya atau mencoba ide baru', detail: 'Seperti desain, menulis, atau membuat konten', icon: Lightbulb, scores: { likm: 6, srd: 6, suaka: 3 } },
+      { id: 'sport', label: 'Berolahraga atau berlatih bersama teman', detail: 'Anda senang gerak dan kebersamaan tim', icon: Trophy, scores: { fabbis: 5, ivmu: 5, liga: 5, perbama: 5 } },
+      { id: 'outdoor', label: 'Jalan-jalan ke tempat terbuka', detail: 'Anda suka alam dan pengalaman baru', icon: Mountain, scores: { mahapeka: 8, tadjimalela: 2 } },
     ],
   },
   {
     id: 'role',
     eyebrow: 'MINAT 08 / Peran alami',
-    title: 'Saat bekerja dalam kelompok, peran apa yang paling sering Anda ambil?',
-    description: 'Bayangkan tugas kelompok atau kegiatan orientasi di kampus.',
+    title: 'Dalam kerja kelompok, Anda biasanya menjadi...',
+    description: 'Bayangkan tugas kelompok kuliah Anda nanti.',
     options: [
-      { id: 'storyteller', label: 'Mencari cerita dan menyampaikannya', detail: 'Mewawancarai, menulis, mendokumentasikan, atau berbicara', icon: Newspaper, scores: { suaka: 7, lpb: 3, wsc: 2 } },
-      { id: 'connector', label: 'Menyatukan anggota dan menjaga suasana', detail: 'Mendengarkan, mengajak, dan memastikan seluruh anggota terlibat', icon: Handshake, scores: { ldm: 3, wsc: 6, likm: 3, psm: 2, pramuka: 4, 'ksr-pmi': 4, kopma: 3 } },
-      { id: 'performer', label: 'Berbicara di hadapan audiens dan menghidupkan suasana', detail: 'Menghadirkan energi, ekspresi, dan keberanian untuk tampil', icon: Mic2, scores: { teater: 7, psm: 6, lpb: 2 } },
-      { id: 'strategist', label: 'Menyusun rencana dan mengejar target', detail: 'Fokus pada strategi, disiplin, dan hasil terbaik', icon: Target, scores: { likm: 4, fabbis: 3, menwa: 4, kopma: 4 } },
+      { id: 'storyteller', label: 'Pencari dan penyampai cerita', detail: 'Suka mewawancarai, menulis, atau berbicara', icon: Newspaper, scores: { suaka: 7, lpb: 3, wsc: 2 } },
+      { id: 'connector', label: 'Penghubung yang merangkul semua anggota', detail: 'Suka mendengarkan dan mengajak semua ikut terlibat', icon: Handshake, scores: { ldm: 3, wsc: 6, likm: 3, psm: 2, pramuka: 4, 'ksr-pmi': 4, kopma: 3 } },
+      { id: 'performer', label: 'Penampil yang menghidupkan suasana', detail: 'Percaya diri tampil di depan banyak orang', icon: Mic2, scores: { teater: 7, psm: 6, lpb: 2 } },
+      { id: 'strategist', label: 'Perencana yang mengejar target', detail: 'Fokus pada rencana dan hasil terbaik', icon: Target, scores: { likm: 4, fabbis: 3, menwa: 4, kopma: 4 } },
     ],
   },
   {
     id: 'growth',
     eyebrow: 'MINAT 09 / Arah bertumbuh',
-    title: 'Kemampuan apa yang ingin paling Anda kembangkan sebagai mahasiswa baru?',
-    description: 'Pilih kemampuan yang ingin Anda bawa dari kampus ke masa depan.',
+    title: 'Apa yang paling ingin Anda kembangkan di kuliah?',
+    description: 'Pilih satu kemampuan yang paling Anda inginkan.',
     options: [
-      { id: 'communication', label: 'Komunikasi dan percaya diri', detail: 'Berani menyampaikan ide dengan bahasa yang lebih kuat', icon: Languages, scores: { lpb: 7, suaka: 4, teater: 3, wsc: 2 } },
-      { id: 'discipline', label: 'Disiplin, stamina, dan ketahanan mental', detail: 'Membangun rutinitas yang meningkatkan ketangguhan Anda', icon: ShieldCheck, scores: { bkc: 6, taekwondo: 6, gahaki: 5, pskm: 5, pspspb: 5, menwa: 5 } },
-      { id: 'creative', label: 'Kreativitas dan portofolio karya', detail: 'Punya karya nyata yang bisa terus dikembangkan', icon: Palette, scores: { srd: 7, likm: 5, suaka: 3, teater: 2 } },
-      { id: 'knowledge', label: 'Wawasan dan kedalaman berpikir', detail: 'Memahami isu, nilai, dan gagasan secara lebih kritis', icon: Brain, scores: { lpik: 7, pupq: 5, wsc: 4, ldm: 3 } },
+      { id: 'communication', label: 'Kemampuan berkomunikasi', detail: 'Ingin percaya diri saat menyampaikan pendapat', icon: Languages, scores: { lpb: 7, suaka: 4, teater: 3, wsc: 2 } },
+      { id: 'discipline', label: 'Disiplin dan stamina fisik', detail: 'Ingin tubuh dan mental yang kuat', icon: ShieldCheck, scores: { bkc: 6, taekwondo: 6, gahaki: 5, pskm: 5, pspspb: 5, menwa: 5 } },
+      { id: 'creative', label: 'Kreativitas dan karya', detail: 'Ingin punya karya yang bisa terus dikembangkan', icon: Palette, scores: { srd: 7, likm: 5, suaka: 3, teater: 2 } },
+      { id: 'knowledge', label: 'Wawasan dan cara berpikir', detail: 'Ingin lebih kritis memahami berbagai isu', icon: Brain, scores: { lpik: 7, pupq: 5, wsc: 4, ldm: 3 } },
     ],
   },
   {
     id: 'social',
     eyebrow: 'MINAT 10 / Lingkar pertemanan',
-    title: 'Lingkungan seperti apa yang ingin Anda temukan di kampus?',
-    description: 'Pilih atmosfer yang membuat Anda nyaman untuk berkembang.',
+    title: 'Lingkungan seperti apa yang Anda inginkan?',
+    description: 'Pilih suasana pertemanan yang membuat Anda nyaman.',
     options: [
-      { id: 'warm', label: 'Hangat, reflektif, dan berlandaskan nilai', detail: 'Teman diskusi yang saling menguatkan dalam kebaikan', icon: Heart, scores: { ldm: 6, pupq: 5, lpik: 4, pramuka: 3, 'ksr-pmi': 3 } },
-      { id: 'dynamic', label: 'Dinamis, kritis, dan penuh gagasan', detail: 'Bertemu orang yang suka berdiskusi dan membuat perubahan', icon: Zap, scores: { wsc: 6, suaka: 5, likm: 4, kopma: 3 } },
-      { id: 'competitive', label: 'Solid, aktif, dan suka tantangan', detail: 'Memiliki target bersama dan merayakan kemajuan tim', icon: Users, scores: { fabbis: 5, ivmu: 5, liga: 5, perbama: 4, menwa: 3 } },
-      { id: 'expressive', label: 'Ekspresif, kreatif, dan suportif', detail: 'Memiliki ruang untuk bereksperimen secara terbuka', icon: Sparkles, scores: { srd: 5, psm: 5, teater: 6 } },
+      { id: 'warm', label: 'Tenang dan bernilai keagamaan', detail: 'Teman yang saling menguatkan dalam kebaikan', icon: Heart, scores: { ldm: 6, pupq: 5, lpik: 4, pramuka: 3, 'ksr-pmi': 3 } },
+      { id: 'dynamic', label: 'Aktif berdiskusi dan penuh ide', detail: 'Bertemu orang yang suka berpikir dan bergerak', icon: Zap, scores: { wsc: 6, suaka: 5, likm: 4, kopma: 3 } },
+      { id: 'competitive', label: 'Ramai, solid, dan suka tantangan', detail: 'Punya target bersama dan banyak kegiatan', icon: Users, scores: { fabbis: 5, ivmu: 5, liga: 5, perbama: 4, menwa: 3 } },
+      { id: 'expressive', label: 'Kreatif dan bebas berekspresi', detail: 'Bebas mencoba ide tanpa takut salah', icon: Sparkles, scores: { srd: 5, psm: 5, teater: 6 } },
     ],
   },
   {
     id: 'cause',
     eyebrow: 'MINAT 11 / Hal yang Anda pedulikan',
-    title: 'Topik apa yang paling ingin Anda suarakan atau perjuangkan?',
-    description: 'Jawaban ini membantu kami memahami nilai yang paling penting bagi Anda.',
+    title: 'Hal apa yang paling Anda pedulikan?',
+    description: 'Pilih topik yang paling dekat dengan hati Anda.',
     options: [
-      { id: 'islamic', label: 'Pembinaan keislaman dan kehidupan yang lebih baik', detail: 'Mengajak diri sendiri dan orang lain untuk bertumbuh', icon: BookOpen, scores: { ldm: 5, pupq: 6, lpik: 5 } },
-      { id: 'social', label: 'Keadilan sosial dan pemberdayaan', detail: 'Memahami isu di sekitar dan ikut menciptakan ruang yang setara', icon: Heart, scores: { wsc: 8, suaka: 2, 'ksr-pmi': 5, pramuka: 4 } },
-      { id: 'environment', label: 'Lingkungan dan keberlanjutan', detail: 'Menjaga alam lewat aksi dan pengalaman langsung', icon: Leaf, scores: { mahapeka: 8, pramuka: 5 } },
-      { id: 'culture', label: 'Seni, budaya, dan ekspresi lokal', detail: 'Merawat identitas sambil membuat karya yang relevan', icon: PenLine, scores: { tadjimalela: 5, srd: 4, teater: 3, psm: 3 } },
+      { id: 'islamic', label: 'Agama dan kebaikan bersama', detail: 'Mengajak diri sendiri dan orang lain bertumbuh', icon: BookOpen, scores: { ldm: 5, pupq: 6, lpik: 5 } },
+      { id: 'social', label: 'Keadilan dan kehidupan sosial', detail: 'Peduli pada isu di sekitar masyarakat', icon: Heart, scores: { wsc: 8, suaka: 2, 'ksr-pmi': 5, pramuka: 4 } },
+      { id: 'environment', label: 'Alam dan lingkungan', detail: 'Ingin ikut menjaga bumi lewat aksi nyata', icon: Leaf, scores: { mahapeka: 8, pramuka: 5 } },
+      { id: 'culture', label: 'Seni dan budaya', detail: 'Merawat budaya lewat karya dan ekspresi', icon: PenLine, scores: { tadjimalela: 5, srd: 4, teater: 3, psm: 3 } },
     ],
   },
   {
     id: 'challenge',
     eyebrow: 'MINAT 12 / Cara menghadapi tantangan',
-    title: 'Ketika mencoba hal baru, pendekatan apa yang biasanya Anda gunakan?',
-    description: 'Anda boleh memilih berdasarkan kecenderungan, bukan pengalaman sebelumnya.',
+    title: 'Saat mencoba hal baru, Anda biasanya...',
+    description: 'Pilih cara yang paling mirip dengan diri Anda.',
     options: [
-      { id: 'practice', label: 'Latihan rutin sampai makin mahir', detail: 'Konsisten, sabar, dan senang melihat peningkatan kecil', icon: RotateCcw, scores: { bkc: 5, taekwondo: 5, gahaki: 5, pskm: 5, pspspb: 5 } },
-      { id: 'experiment', label: 'Eksperimen dan melihat hasilnya', detail: 'Suka mencoba format, ide, atau cara baru', icon: Lightbulb, scores: { likm: 7, srd: 5, suaka: 3 } },
-      { id: 'team', label: 'Mengajak anggota agar kegiatan lebih menarik', detail: 'Membangun energi bersama dan saling menyemangati', icon: Users, scores: { fabbis: 4, ivmu: 5, liga: 5, psm: 4, ldm: 2 } },
-      { id: 'reflect', label: 'Mencari makna dan memahami lebih dalam', detail: 'Menikmati proses membaca, merenungkan, lalu menyusun pemahaman', icon: Brain, scores: { lpik: 7, pupq: 5, wsc: 4 } },
+      { id: 'practice', label: 'Berlatih terus sampai mahir', detail: 'Sabar dan konsisten dalam latihan', icon: RotateCcw, scores: { bkc: 5, taekwondo: 5, gahaki: 5, pskm: 5, pspspb: 5 } },
+      { id: 'experiment', label: 'Mencoba langsung dan bereksperimen', detail: 'Suka mencoba cara-cara baru', icon: Lightbulb, scores: { likm: 7, srd: 5, suaka: 3 } },
+      { id: 'team', label: 'Mengajak teman-teman ikut serta', detail: 'Senang membangun semangat bersama', icon: Users, scores: { fabbis: 4, ivmu: 5, liga: 5, psm: 4, ldm: 2 } },
+      { id: 'reflect', label: 'Mencari tahu maknanya lebih dalam', detail: 'Suka membaca dan merenungkan', icon: Brain, scores: { lpik: 7, pupq: 5, wsc: 4 } },
     ],
   },
   {
     id: 'experience',
     eyebrow: 'MINAT 13 / Pengalaman yang diinginkan',
-    title: 'Pengalaman kampus seperti apa yang ingin Anda ceritakan nanti?',
-    description: 'Bayangkan satu tahun awal Anda di UIN Sunan Gunung Djati Bandung.',
+    title: 'Pengalaman seperti apa yang ingin Anda rasakan?',
+    description: 'Bayangkan satu tahun pertama Anda di UIN Sunan Gunung Djati Bandung.',
     options: [
-      { id: 'stage', label: 'Memiliki kesempatan tampil yang membanggakan', detail: 'Merasakan panggung, sorotan, dan apresiasi dari karya', icon: Mic2, scores: { psm: 7, teater: 7, suaka: 2 } },
-      { id: 'match', label: 'Membawa tim bertanding dan berprestasi', detail: 'Berlatih bersama, berkompetisi, dan menang sebagai tim', icon: Trophy, scores: { fabbis: 6, ivmu: 6, liga: 6, perbama: 6 } },
-      { id: 'impact', label: 'Membuat program yang berdampak', detail: 'Terlibat dalam gerakan yang bermanfaat untuk sekitar', icon: Handshake, scores: { ldm: 4, wsc: 6, likm: 5, mahapeka: 4, pramuka: 5, kopma: 4, 'ksr-pmi': 5 } },
-      { id: 'adventure', label: 'Menaklukkan pengalaman di luar ruang', detail: 'Menguji diri, belajar dari alam, dan pulang dengan cerita', icon: Mountain, scores: { mahapeka: 8, gahaki: 2 } },
+      { id: 'stage', label: 'Tampil di panggung dan diapresiasi', detail: 'Menampilkan karya di hadapan banyak orang', icon: Mic2, scores: { psm: 7, teater: 7, suaka: 2 } },
+      { id: 'match', label: 'Bertanding dan berprestasi untuk tim', detail: 'Berlatih dan menang bersama-sama', icon: Trophy, scores: { fabbis: 6, ivmu: 6, liga: 6, perbama: 6 } },
+      { id: 'impact', label: 'Membuat program yang bermanfaat', detail: 'Terlibat dalam kegiatan yang membantu orang lain', icon: Handshake, scores: { ldm: 4, wsc: 6, likm: 5, mahapeka: 4, pramuka: 5, kopma: 4, 'ksr-pmi': 5 } },
+      { id: 'adventure', label: 'Petualangan di alam terbuka', detail: 'Menguji diri sambil belajar dari alam', icon: Mountain, scores: { mahapeka: 8, gahaki: 2 } },
     ],
   },
   {
     id: 'first-step',
     eyebrow: 'MINAT 14 / Langkah pertama',
-    title: 'Jika mulai minggu ini, kegiatan mana yang paling ingin Anda coba?',
-    description: 'Pilih berdasarkan ketertarikan Anda. Pilihan ini dapat menjadi petunjuk yang paling relevan.',
+    title: 'Jika mulai minggu ini, apa yang ingin Anda coba?',
+    description: 'Pilih kegiatan yang paling membuat Anda tertarik.',
     options: [
-      { id: 'camera', label: 'Meliput acara dan memotret cerita kampus', detail: 'Bergerak, bertanya, lalu mengubah momen jadi informasi', icon: Camera, scores: { suaka: 8 } },
-      { id: 'design', label: 'Membuat desain atau karya visual', detail: 'Menerjemahkan ide menjadi sesuatu yang bisa dilihat', icon: Palette, scores: { srd: 8, likm: 3 } },
-      { id: 'voice', label: 'Latihan vokal atau olah peran', detail: 'Mengeksplorasi suara, emosi, dan keberanian tampil', icon: Mic2, scores: { psm: 7, teater: 7 } },
-      { id: 'martial', label: 'Mencoba latihan bela diri', detail: 'Membangun fokus, keberanian, dan kekuatan tubuh', icon: ShieldCheck, scores: { bkc: 5, taekwondo: 5, gahaki: 5, pskm: 5, tadjimalela: 5, pspspb: 5 } },
+      { id: 'camera', label: 'Meliput dan memotret kegiatan kampus', detail: 'Bergerak, bertanya, lalu menuliskannya', icon: Camera, scores: { suaka: 8 } },
+      { id: 'design', label: 'Membuat desain atau karya visual', detail: 'Mengubah ide menjadi gambar atau desain', icon: Palette, scores: { srd: 8, likm: 3 } },
+      { id: 'voice', label: 'Latihan menyanyi atau berakting', detail: 'Melatih suara, emosi, dan keberanian tampil', icon: Mic2, scores: { psm: 7, teater: 7 } },
+      { id: 'martial', label: 'Ikut latihan bela diri', detail: 'Melatih fokus, keberanian, dan kebugaran', icon: ShieldCheck, scores: { bkc: 5, taekwondo: 5, gahaki: 5, pskm: 5, tadjimalela: 5, pspspb: 5 } },
     ],
   },
   {
     id: 'background',
     eyebrow: 'MINAT 15 / Pengalaman sebelumnya',
-    title: 'Kegiatan seperti apa yang paling sering Anda ikuti sebelum kuliah?',
-    description: 'Pengalaman sebelumnya membantu kami melihat pola minat yang sudah tumbuh sejak lama.',
+    title: 'Dulu, kegiatan apa yang paling sering Anda ikuti?',
+    description: 'Misalnya saat sekolah atau di tempat tinggal Anda.',
     options: [
-      { id: 'organization', label: 'Organisasi, kepanitiaan, atau OSIS', detail: 'Terbiasa merancang kegiatan dan berkoordinasi dengan banyak orang', icon: Users, scores: { wsc: 4, menwa: 4, kopma: 4, likm: 3, pramuka: 3, ldm: 2 } },
-      { id: 'scout', label: 'Pramuka, keagamaan, atau kegiatan sosial', detail: 'Terbiasa kegiatan bermassa, kerja bakti, dan pengabdian', icon: Handshake, scores: { pramuka: 7, 'ksr-pmi': 5, ldm: 4, mahapeka: 3, pupq: 3 } },
-      { id: 'sport-club', label: 'Klub olahraga atau bela diri', detail: 'Terbiasa latihan rutin dan pertandingan atau kejuaraan', icon: Trophy, scores: { fabbis: 5, ivmu: 5, liga: 5, perbama: 4, bkc: 4, taekwondo: 4, gahaki: 3, pskm: 3, tadjimalela: 3, pspspb: 3 } },
-      { id: 'creative-hobby', label: 'Kursus seni, menulis, atau hobi kreatif', detail: 'Terbiasa berkarya, tampil, atau menghasilkan karya visual', icon: Palette, scores: { srd: 5, psm: 5, teater: 4, suaka: 4, lpb: 3 } },
+      { id: 'organization', label: 'Organisasi seperti OSIS atau kepanitiaan', detail: 'Terbiasa mengurus kegiatan dan berkoordinasi', icon: Users, scores: { wsc: 4, menwa: 4, kopma: 4, likm: 3, pramuka: 3, ldm: 2 } },
+      { id: 'scout', label: 'Pramuka, keagamaan, atau kerja sosial', detail: 'Terbiasa kegiatan bersama dan membantu masyarakat', icon: Handshake, scores: { pramuka: 7, 'ksr-pmi': 5, ldm: 4, mahapeka: 3, pupq: 3 } },
+      { id: 'sport-club', label: 'Klub olahraga atau bela diri', detail: 'Terbiasa latihan rutin dan bertanding', icon: Trophy, scores: { fabbis: 5, ivmu: 5, liga: 5, perbama: 4, bkc: 4, taekwondo: 4, gahaki: 3, pskm: 3, tadjimalela: 3, pspspb: 3 } },
+      { id: 'creative-hobby', label: 'Kursus seni, menulis, atau hobi kreatif', detail: 'Terbiasa berkarya dan tampil', icon: Palette, scores: { srd: 5, psm: 5, teater: 4, suaka: 4, lpb: 3 } },
     ],
   },
   {
     id: 'contribution',
     eyebrow: 'MINAT 16 / Bentuk kontribusi',
-    title: 'Bentuk kontribusi seperti apa yang paling bermakna bagi Anda?',
-    description: 'Pilih cara memberi manfaat yang paling ingin Anda lakukan selama kuliah.',
+    title: 'Anda paling senang membantu dalam bentuk apa?',
+    description: 'Pilih cara bermanfaat yang paling Anda sukai.',
     options: [
-      { id: 'humanity', label: 'Membantu sesama melalui aksi kemanusiaan', detail: 'Relawan, pertolongan pertama, dan layanan masyarakat', icon: Heart, scores: { 'ksr-pmi': 7, wsc: 4, pramuka: 3 } },
-      { id: 'dawah', label: 'Menghidupkan dakwah dan pendidikan keagamaan', detail: 'Mengajak sesama pada kebaikan dan memperdalam ilmu', icon: BookOpen, scores: { ldm: 7, pupq: 6, lpik: 5 } },
-      { id: 'environment-care', label: 'Merawat alam dan lingkungan hidup', detail: 'Aksi nyata menjaga bumi melalui kegiatan luar ruang', icon: Leaf, scores: { mahapeka: 7, pramuka: 5 } },
-      { id: 'economy', label: 'Mendorong ekonomi umat melalui usaha bersama', detail: 'Kewirausahaan, koperasi, dan pemberdayaan mandiri', icon: Sparkles, scores: { kopma: 7, likm: 5 } },
+      { id: 'humanity', label: 'Menolong sesama secara langsung', detail: 'Seperti menjadi relawan dan pertolongan pertama', icon: Heart, scores: { 'ksr-pmi': 7, wsc: 4, pramuka: 3 } },
+      { id: 'dawah', label: 'Kegiatan keagamaan dan dakwah', detail: 'Mengajak pada kebaikan dan memperdalam ilmu', icon: BookOpen, scores: { ldm: 7, pupq: 6, lpik: 5 } },
+      { id: 'environment-care', label: 'Menjaga alam dan lingkungan', detail: 'Aksi nyata seperti kerja bakti dan penanaman pohon', icon: Leaf, scores: { mahapeka: 7, pramuka: 5 } },
+      { id: 'economy', label: 'Usaha bersama dan kewirausahaan', detail: 'Membantu ekonomi lewat koperasi atau usaha kreatif', icon: Sparkles, scores: { kopma: 7, likm: 5 } },
     ],
   },
   {
     id: 'commitment',
     eyebrow: 'MINAT 17 / Komitmen kegiatan',
-    title: 'Komitmen kegiatan seperti apa yang paling Anda sanggupi?',
-    description: 'Pilih intensitas yang realistis untuk Anda, agar rekomendasi ini sesuai kondisi Anda.',
+    title: 'Berapa banyak waktu yang sanggup Anda berikan?',
+    description: 'Jawab sesuai kenyataan agar rekomendasi ini pas untuk Anda.',
     options: [
-      { id: 'intensive', label: 'Intensif dengan latihan dan target yang tinggi', detail: 'Siap berkomitmen penuh untuk prestasi dan kejuaraan', icon: Trophy, scores: { menwa: 5, bkc: 4, taekwondo: 4, fabbis: 4, ivmu: 4, liga: 4, perbama: 3, psm: 3 } },
-      { id: 'weekly', label: 'Rutin mingguan dengan jadwal tetap', detail: 'Nyaman dengan latihan atau kajian berkala setiap minggu', icon: RotateCcw, scores: { gahaki: 4, pskm: 4, pspspb: 4, pupq: 4, ldm: 3, lpb: 3 } },
-      { id: 'event-based', label: 'Aktif saat ada agenda atau kegiatan besar', detail: 'Menyisihkan waktu penuh untuk acara dan aksi lapangan', icon: Mountain, scores: { pramuka: 5, 'ksr-pmi': 5, mahapeka: 5, teater: 3 } },
-      { id: 'light', label: 'Santai, fleksibel, dan berbasis minat pribadi', detail: 'Berkegiatan tanpa tekanan, sesuai waktu luang Anda', icon: Lightbulb, scores: { suaka: 4, srd: 4, lpik: 4, wsc: 3, likm: 3, lpb: 3 } },
+      { id: 'intensive', label: 'Banyak — siap latihan rutin dan serius', detail: 'Siap berkomitmen tinggi demi prestasi', icon: Trophy, scores: { menwa: 5, bkc: 4, taekwondo: 4, fabbis: 4, ivmu: 4, liga: 4, perbama: 3, psm: 3 } },
+      { id: 'weekly', label: 'Sedang — rutin sekali seminggu', detail: 'Nyaman dengan jadwal tetap tiap minggu', icon: RotateCcw, scores: { gahaki: 4, pskm: 4, pspspb: 4, pupq: 4, ldm: 3, lpb: 3 } },
+      { id: 'event-based', label: 'Waktu luang — aktif saat ada acara', detail: 'Sibuk penuh hanya saat ada kegiatan besar', icon: Mountain, scores: { pramuka: 5, 'ksr-pmi': 5, mahapeka: 5, teater: 3 } },
+      { id: 'light', label: 'Santai — sesuai waktu senggang', detail: 'Berkegiatan tanpa tekanan', icon: Lightbulb, scores: { suaka: 4, srd: 4, lpik: 4, wsc: 3, likm: 3, lpb: 3 } },
     ],
   },
 ];
@@ -385,24 +385,32 @@ const ukmReasons: Record<string, string> = {
   'ksr-pmi': 'KSR PMI melatih pertolongan pertama dan tanggap darurat, cocok bagi Anda yang ingin menolong sesama melalui kerja kemanusiaan dan layanan kesehatan.',
 };
 
-function getMatchReason(ukm: Ukm, answers: Record<string, string>): string {
+function getMatchReason(ukm: Ukm, answers: Record<string, string>, rank: number): string {
   const matchedAnswers = questions
     .map((question) => {
       const answer = question.options.find((option) => option.id === answers[question.id]);
       return { label: answer?.label, score: answer?.scores[ukm.id] ?? 0 };
     })
     .filter((answer): answer is { label: string; score: number } => Boolean(answer.label) && answer.score > 0)
-    .sort((first, second) => second.score - first.score)
-    .slice(0, 2)
-    .map((answer) => answer.label);
+    .sort((first, second) => second.score - first.score);
 
-  const selectedText = matchedAnswers.length > 1
-    ? `Anda memilih “${matchedAnswers[0]}” dan “${matchedAnswers[1]}”.`
-    : matchedAnswers[0]
-      ? `Anda memilih “${matchedAnswers[0]}”.`
-      : 'Profil jawaban Anda secara keseluruhan sejalan dengan pilihan ini.';
+  const strongest = matchedAnswers[0];
+  const detail = ukmReasons[ukm.id] ?? ukm.description;
 
-  return `${selectedText} ${ukmReasons[ukm.id] ?? ukm.description}`;
+  if (!strongest) {
+    return `Dari keseluruhan jawaban Anda, ${ukm.name} dinilai paling sesuai. ${detail}`;
+  }
+
+  const opener = rank === 0
+    ? `Pilihan utama Anda, yaitu “${strongest.label}”, paling kuat mengarah ke unit ini.`
+    : rank === 1
+      ? `Jawaban Anda pada “${strongest.label}” menjadi alasan kuat unit ini berada di posisi kedua.`
+      : `Unit ini masuk tiga besar karena jawaban Anda pada “${strongest.label}”.`;
+
+  const second = matchedAnswers[1];
+  const supportText = second ? ` Diperkuat juga oleh pilihan Anda pada “${second.label}”.` : '';
+
+  return `${opener}${supportText} ${detail}`;
 }
 
 function App() {
@@ -438,9 +446,25 @@ function App() {
       });
     });
 
-    return ukms
-      .map((ukm) => ({ ukm, score: scores[ukm.id] ?? 0 }))
+    const ranked = ukms
+      .map((ukm) => ({ ukm, score: scores[ukm.id] ?? 0, match: 0 }))
       .sort((a, b) => b.score - a.score);
+
+    const topScore = ranked[0]?.score ?? 0;
+    if (topScore <= 0) return ranked;
+
+    return ranked.map((entry, position) => {
+      if (position === 0) return { ...entry, match: Math.max(74, Math.round((entry.score / topScore) * 96)) };
+      const gapBehindLeader = (topScore - entry.score) / topScore;
+      const base = Math.round((entry.score / topScore) * 96);
+      const gapPenalty = Math.round(gapBehindLeader * 14);
+      const previousMatch = position === 1
+        ? Math.max(74, Math.round((ranked[0].score / topScore) * 96))
+        : 0;
+      const floor = position === 1 ? 62 : position === 2 ? 50 : 30;
+      const match = Math.max(floor, Math.min(previousMatch - 4, base - gapPenalty));
+      return { ...entry, match };
+    });
   }, [answers]);
 
   const normalizedQuery = catalogQuery.trim().toLowerCase();
@@ -628,8 +652,7 @@ function App() {
 
       {view === 'quiz' && <main className="quiz-page"><div className="container quiz-container"><div className="quiz-top"><button className="back-button" onClick={previousQuestion}><ArrowLeft size={17} /> Kembali</button><div className="quiz-meta"><span>MENEMUKAN UKM ANDA</span><span className="quiz-user">Dikerjakan oleh: {userName} (@{userUsername})</span><span>{String(currentQuestion + 1).padStart(2, '0')} / {String(questions.length).padStart(2, '0')}</span></div></div><div className="progress-track"><span style={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }} /></div><div className="quiz-layout"><div className="quiz-intro"><span className="eyebrow-label">{question.eyebrow}</span><h1>{question.title}</h1><p>{question.description}</p><div className="quiz-side-note"><Sparkles size={17} /><span>Jawablah berdasarkan diri Anda saat ini, bukan berdasarkan harapan orang lain.</span></div>{currentQuestion < 6 && <div className="quiz-disclaimer"><ShieldCheck size={15} /><span>Bagian ini adalah psikotes reflektif ringan untuk membantu pemetaan UKM, bukan diagnosis psikologis.</span></div>}</div><div className="options-panel"><div className="option-list">{question.options.map((option, index) => { const Icon = option.icon; const isSelected = selectedOption === option.id; return <button className={`quiz-option ${isSelected ? 'selected' : ''}`} key={option.id} onClick={() => chooseOption(option.id)}><span className="option-number">0{index + 1}</span><span className="option-icon"><Icon size={21} /></span><span className="option-copy"><strong>{option.label}</strong><small>{option.detail}</small></span><span className="option-check">{isSelected && <Check size={16} />}</span></button>; })}</div><div className="quiz-footer"><span>{selectedOption ? 'Pilihan Anda telah tersimpan.' : 'Pilih satu jawaban untuk melanjutkan.'}</span><button className="button-primary" disabled={!selectedOption} onClick={nextQuestion}>{currentQuestion === questions.length - 1 ? 'Lihat hasil rekomendasi' : 'Lanjutkan'} <ArrowRight size={17} /></button></div></div></div></div></main>}
 
-      {view === 'result' && <main className="result-page"><div className="result-hero"><div className="container result-heading"><span className="eyebrow-pill"><span className="pulse-dot" /> Profil UKM Anda telah dianalisis</span><h1>Ruang yang sesuai<br /><em>menanti langkah Anda.</em></h1><p>Hasil ini menggabungkan profil psikotes reflektif dan minat Anda untuk menemukan tiga UKM atau UKK yang paling selaras dengan potensi serta cara Anda berkembang.</p><div className="result-user">Survei dikerjakan oleh <strong>{userName}</strong> <span>(@{userUsername})</span></div><div className="result-summary"><span><strong>{questions.length}</strong> jawaban dianalisis</span><span className="summary-separator" /><span><strong>25</strong> UKM/UKK dipertimbangkan</span></div></div></div><div className="container result-content"><div className="result-list">{rankedResults.slice(0, 3).map((result, index) => { const category = categories.find((item) => item.id === result.ukm.category); const Icon = category?.icon ?? Compass; const topScore = rankedResults[0]?.score || 1;
-    const match = Math.min(98, Math.max(55, Math.round(64 + (result.score / topScore) * 32))); return <article className={`result-card rank-${index + 1}`} key={result.ukm.id}><div className="result-rank">0{index + 1}</div><div className={`result-icon ${category?.tone ?? 'navy'}`}><Icon size={26} /></div><div className="result-details"><div className="result-card-label">REKOMENDASI {index === 0 ? 'UTAMA' : 'ALTERNATIF'}</div><h2>{result.ukm.name}</h2><span className="result-category">{category?.label}</span><p>{result.ukm.description}</p><div className="result-reason"><strong>Kenapa masuk Top 3</strong><p>{getMatchReason(result.ukm, answers)}</p></div><div className="keyword-row">{result.ukm.keywords.map((keyword) => <span key={keyword}>{keyword}</span>)}</div></div><div className="match-score"><strong>{match}%</strong><span>kecocokan</span><div className="match-bar"><span style={{ width: `${match}%` }} /></div></div></article>; })}</div><aside className="result-aside"><div className="aside-card"><span className="eyebrow-label">CATATAN KECIL</span><h3>Rekomendasi ini merupakan titik awal, bukan batas pilihan.</h3><p>Hadiri kegiatan penerimaan anggota, berdiskusilah dengan anggota UKM, kemudian kenali suasananya secara langsung. Anda dapat memilih lebih dari satu UKM.</p><div className="aside-line" /><span className="aside-signature">temu — untuk mendukung langkah awal Anda</span></div><button className="button-primary full-width" onClick={startQuiz}><RotateCcw size={17} /> Ulangi tes</button><button className="button-outline full-width" onClick={backToHome}>Lihat seluruh UKM <ArrowRight size={17} /></button></aside></div></main>}
+      {view === 'result' && <main className="result-page"><div className="result-hero"><div className="container result-heading"><span className="eyebrow-pill"><span className="pulse-dot" /> Profil UKM Anda telah dianalisis</span><h1>Ruang yang sesuai<br /><em>menanti langkah Anda.</em></h1><p>Hasil ini menggabungkan profil psikotes reflektif dan minat Anda untuk menemukan tiga UKM atau UKK yang paling selaras dengan potensi serta cara Anda berkembang.</p><div className="result-user">Survei dikerjakan oleh <strong>{userName}</strong> <span>(@{userUsername})</span></div><div className="result-summary"><span><strong>{questions.length}</strong> jawaban dianalisis</span><span className="summary-separator" /><span><strong>25</strong> UKM/UKK dipertimbangkan</span></div></div></div><div className="container result-content"><div className="result-list">{rankedResults.slice(0, 3).map((result, index) => { const category = categories.find((item) => item.id === result.ukm.category); const Icon = category?.icon ?? Compass; const match = result.match; return <article className={`result-card rank-${index + 1}`} key={result.ukm.id}><div className="result-rank">0{index + 1}</div><div className={`result-icon ${category?.tone ?? 'navy'}`}><Icon size={26} /></div><div className="result-details"><div className="result-card-label">REKOMENDASI {index === 0 ? 'UTAMA' : 'ALTERNATIF'}</div><h2>{result.ukm.name}</h2><span className="result-category">{category?.label}</span><p>{result.ukm.description}</p><div className="result-reason"><strong>Kenapa masuk Top 3</strong><p>{getMatchReason(result.ukm, answers, index)}</p></div><div className="keyword-row">{result.ukm.keywords.map((keyword) => <span key={keyword}>{keyword}</span>)}</div></div><div className="match-score"><strong>{match}%</strong><span>kecocokan</span><div className="match-bar"><span style={{ width: `${match}%` }} /></div></div></article>; })}</div><aside className="result-aside"><div className="aside-card"><span className="eyebrow-label">CATATAN KECIL</span><h3>Rekomendasi ini merupakan titik awal, bukan batas pilihan.</h3><p>Hadiri kegiatan penerimaan anggota, berdiskusilah dengan anggota UKM, kemudian kenali suasananya secara langsung. Anda dapat memilih lebih dari satu UKM.</p><div className="aside-line" /><span className="aside-signature">temu — untuk mendukung langkah awal Anda</span></div><button className="button-primary full-width" onClick={startQuiz}><RotateCcw size={17} /> Ulangi tes</button><button className="button-outline full-width" onClick={backToHome}>Lihat seluruh UKM <ArrowRight size={17} /></button></aside></div></main>}
 
       <footer className="site-footer"><div className="container footer-inner"><div className="footer-brand"><span className="brand-mark"><Compass size={17} /></span><span><strong>temu</strong> <small>UKM UIN SGD</small></span></div><span>Untuk langkah awal Anda di kampus.</span><span>© 2026 Temu UKM</span></div></footer>
     </div>
