@@ -200,8 +200,32 @@ const questions: QuizQuestion[] = [
     ],
   },
   {
+    id: 'psych-lead',
+    eyebrow: 'PSIKOTES 05 / Gaya mengambil peran',
+    title: 'Ketika kelompok belum memiliki ketua dan kegiatan harus segera berjalan, apa yang Anda lakukan?',
+    description: 'Bayangkan situasi kepanitiaan atau tugas kelompok di awal perkuliahan.',
+    options: [
+      { id: 'take-lead', label: 'Mengambil inisiatif dan mengarahkan langkah awal', detail: 'Anda nyaman memikul tanggung jawab dan mengambil keputusan', icon: Trophy, scores: { menwa: 6, kopma: 5, pramuka: 4, likm: 3, ldm: 2 } },
+      { id: 'divide', label: 'Mengusulkan pembagian tugas yang jelas', detail: 'Anda melihat kekuatan setiap orang lalu menyusun perannya', icon: Target, scores: { pramuka: 5, wsc: 4, kopma: 4, fabbis: 2, ivmu: 2 } },
+      { id: 'support', label: 'Mendukung dari belakang dan menjalankan peran dengan baik', detail: 'Anda andal dalam pelaksanaan dan konsisten pada tugas Anda', icon: RotateCcw, scores: { bkc: 4, taekwondo: 4, psm: 3, gahaki: 3, pskm: 3, pspspb: 3, liga: 2 } },
+      { id: 'align', label: 'Memastikan seluruh anggota saling memahami lebih dulu', detail: 'Anda menjaga kekompakan sebelum kegiatan dimulai', icon: Heart, scores: { ldm: 4, lpik: 3, wsc: 4, 'ksr-pmi': 4, lpb: 2 } },
+    ],
+  },
+  {
+    id: 'psych-rhythm',
+    eyebrow: 'PSIKOTES 06 / Ritme kegiatan',
+    title: 'Ritme kegiatan seperti apa yang paling nyaman bagi Anda?',
+    description: 'Setiap UKM memiliki ritme yang berbeda. Pilih yang paling sesuai dengan gaya hidup Anda.',
+    options: [
+      { id: 'structured', label: 'Terjadwal rutin dengan aturan yang jelas', detail: 'Struktur dan kedisiplinan membuat Anda lebih fokus', icon: ShieldCheck, scores: { menwa: 6, bkc: 4, taekwondo: 4, gahaki: 3, pskm: 3, pspspb: 3, psm: 2 } },
+      { id: 'flexible', label: 'Fleksibel dan dapat dikerjakan kapan saja', detail: 'Anda bekerja optimal dengan ruang dan waktu yang bebas', icon: Lightbulb, scores: { likm: 5, srd: 4, suaka: 4, lpik: 3, lpb: 3 } },
+      { id: 'intense', label: 'Padat, aktif, dan penuh latihan fisik', detail: 'Anda justru semakin bersemangat ketika jadwal penuh gerak', icon: Dumbbell, scores: { fabbis: 5, ivmu: 5, liga: 5, perbama: 4, mahapeka: 3 } },
+      { id: 'moderate', label: 'Santai dengan frekuensi yang wajar', detail: 'Anda menyisipkan kegiatan tanpa mengabaikan studi utama', icon: Brain, scores: { pupq: 4, wsc: 3, lpik: 3, ldm: 3, 'ksr-pmi': 3, pramuka: 3 } },
+    ],
+  },
+  {
     id: 'weekend',
-    eyebrow: 'MINAT 05 / Cara mengisi energi',
+    eyebrow: 'MINAT 07 / Cara mengisi energi',
     title: 'Saat akhir pekan tiba, aktivitas apa yang paling meningkatkan antusiasme Anda?',
     description: 'Pilih pernyataan yang paling menggambarkan diri Anda saat ini. Tidak ada jawaban benar atau salah.',
     options: [
@@ -213,7 +237,7 @@ const questions: QuizQuestion[] = [
   },
   {
     id: 'role',
-    eyebrow: 'MINAT 06 / Peran alami',
+    eyebrow: 'MINAT 08 / Peran alami',
     title: 'Saat bekerja dalam kelompok, peran apa yang paling sering Anda ambil?',
     description: 'Bayangkan tugas kelompok atau kegiatan orientasi di kampus.',
     options: [
@@ -225,7 +249,7 @@ const questions: QuizQuestion[] = [
   },
   {
     id: 'growth',
-    eyebrow: 'MINAT 07 / Arah bertumbuh',
+    eyebrow: 'MINAT 09 / Arah bertumbuh',
     title: 'Kemampuan apa yang ingin paling Anda kembangkan sebagai mahasiswa baru?',
     description: 'Pilih kemampuan yang ingin Anda bawa dari kampus ke masa depan.',
     options: [
@@ -237,7 +261,7 @@ const questions: QuizQuestion[] = [
   },
   {
     id: 'social',
-    eyebrow: 'MINAT 08 / Lingkar pertemanan',
+    eyebrow: 'MINAT 10 / Lingkar pertemanan',
     title: 'Lingkungan seperti apa yang ingin Anda temukan di kampus?',
     description: 'Pilih atmosfer yang membuat Anda nyaman untuk berkembang.',
     options: [
@@ -249,7 +273,7 @@ const questions: QuizQuestion[] = [
   },
   {
     id: 'cause',
-    eyebrow: 'MINAT 09 / Hal yang Anda pedulikan',
+    eyebrow: 'MINAT 11 / Hal yang Anda pedulikan',
     title: 'Topik apa yang paling ingin Anda suarakan atau perjuangkan?',
     description: 'Jawaban ini membantu kami memahami nilai yang paling penting bagi Anda.',
     options: [
@@ -261,7 +285,7 @@ const questions: QuizQuestion[] = [
   },
   {
     id: 'challenge',
-    eyebrow: 'MINAT 10 / Cara menghadapi tantangan',
+    eyebrow: 'MINAT 12 / Cara menghadapi tantangan',
     title: 'Ketika mencoba hal baru, pendekatan apa yang biasanya Anda gunakan?',
     description: 'Anda boleh memilih berdasarkan kecenderungan, bukan pengalaman sebelumnya.',
     options: [
@@ -273,7 +297,7 @@ const questions: QuizQuestion[] = [
   },
   {
     id: 'experience',
-    eyebrow: 'MINAT 11 / Pengalaman yang diinginkan',
+    eyebrow: 'MINAT 13 / Pengalaman yang diinginkan',
     title: 'Pengalaman kampus seperti apa yang ingin Anda ceritakan nanti?',
     description: 'Bayangkan satu tahun awal Anda di UIN Sunan Gunung Djati Bandung.',
     options: [
@@ -285,7 +309,7 @@ const questions: QuizQuestion[] = [
   },
   {
     id: 'first-step',
-    eyebrow: 'MINAT 12 / Langkah pertama',
+    eyebrow: 'MINAT 14 / Langkah pertama',
     title: 'Jika mulai minggu ini, kegiatan mana yang paling ingin Anda coba?',
     description: 'Pilih berdasarkan ketertarikan Anda. Pilihan ini dapat menjadi petunjuk yang paling relevan.',
     options: [
@@ -293,6 +317,42 @@ const questions: QuizQuestion[] = [
       { id: 'design', label: 'Membuat desain atau karya visual', detail: 'Menerjemahkan ide menjadi sesuatu yang bisa dilihat', icon: Palette, scores: { srd: 8, likm: 3 } },
       { id: 'voice', label: 'Latihan vokal atau olah peran', detail: 'Mengeksplorasi suara, emosi, dan keberanian tampil', icon: Mic2, scores: { psm: 7, teater: 7 } },
       { id: 'martial', label: 'Mencoba latihan bela diri', detail: 'Membangun fokus, keberanian, dan kekuatan tubuh', icon: ShieldCheck, scores: { bkc: 5, taekwondo: 5, gahaki: 5, pskm: 5, tadjimalela: 5, pspspb: 5 } },
+    ],
+  },
+  {
+    id: 'background',
+    eyebrow: 'MINAT 15 / Pengalaman sebelumnya',
+    title: 'Kegiatan seperti apa yang paling sering Anda ikuti sebelum kuliah?',
+    description: 'Pengalaman sebelumnya membantu kami melihat pola minat yang sudah tumbuh sejak lama.',
+    options: [
+      { id: 'organization', label: 'Organisasi, kepanitiaan, atau OSIS', detail: 'Terbiasa merancang kegiatan dan berkoordinasi dengan banyak orang', icon: Users, scores: { wsc: 4, menwa: 4, kopma: 4, likm: 3, pramuka: 3, ldm: 2 } },
+      { id: 'scout', label: 'Pramuka, keagamaan, atau kegiatan sosial', detail: 'Terbiasa kegiatan bermassa, kerja bakti, dan pengabdian', icon: Handshake, scores: { pramuka: 7, 'ksr-pmi': 5, ldm: 4, mahapeka: 3, pupq: 3 } },
+      { id: 'sport-club', label: 'Klub olahraga atau bela diri', detail: 'Terbiasa latihan rutin dan pertandingan atau kejuaraan', icon: Trophy, scores: { fabbis: 5, ivmu: 5, liga: 5, perbama: 4, bkc: 4, taekwondo: 4, gahaki: 3, pskm: 3, tadjimalela: 3, pspspb: 3 } },
+      { id: 'creative-hobby', label: 'Kursus seni, menulis, atau hobi kreatif', detail: 'Terbiasa berkarya, tampil, atau menghasilkan karya visual', icon: Palette, scores: { srd: 5, psm: 5, teater: 4, suaka: 4, lpb: 3 } },
+    ],
+  },
+  {
+    id: 'contribution',
+    eyebrow: 'MINAT 16 / Bentuk kontribusi',
+    title: 'Bentuk kontribusi seperti apa yang paling bermakna bagi Anda?',
+    description: 'Pilih cara memberi manfaat yang paling ingin Anda lakukan selama kuliah.',
+    options: [
+      { id: 'humanity', label: 'Membantu sesama melalui aksi kemanusiaan', detail: 'Relawan, pertolongan pertama, dan layanan masyarakat', icon: Heart, scores: { 'ksr-pmi': 7, wsc: 4, pramuka: 3 } },
+      { id: 'dawah', label: 'Menghidupkan dakwah dan pendidikan keagamaan', detail: 'Mengajak sesama pada kebaikan dan memperdalam ilmu', icon: BookOpen, scores: { ldm: 7, pupq: 6, lpik: 5 } },
+      { id: 'environment-care', label: 'Merawat alam dan lingkungan hidup', detail: 'Aksi nyata menjaga bumi melalui kegiatan luar ruang', icon: Leaf, scores: { mahapeka: 7, pramuka: 5 } },
+      { id: 'economy', label: 'Mendorong ekonomi umat melalui usaha bersama', detail: 'Kewirausahaan, koperasi, dan pemberdayaan mandiri', icon: Sparkles, scores: { kopma: 7, likm: 5 } },
+    ],
+  },
+  {
+    id: 'commitment',
+    eyebrow: 'MINAT 17 / Komitmen kegiatan',
+    title: 'Komitmen kegiatan seperti apa yang paling Anda sanggupi?',
+    description: 'Pilih intensitas yang realistis untuk Anda, agar rekomendasi ini sesuai kondisi Anda.',
+    options: [
+      { id: 'intensive', label: 'Intensif dengan latihan dan target yang tinggi', detail: 'Siap berkomitmen penuh untuk prestasi dan kejuaraan', icon: Trophy, scores: { menwa: 5, bkc: 4, taekwondo: 4, fabbis: 4, ivmu: 4, liga: 4, perbama: 3, psm: 3 } },
+      { id: 'weekly', label: 'Rutin mingguan dengan jadwal tetap', detail: 'Nyaman dengan latihan atau kajian berkala setiap minggu', icon: RotateCcw, scores: { gahaki: 4, pskm: 4, pspspb: 4, pupq: 4, ldm: 3, lpb: 3 } },
+      { id: 'event-based', label: 'Aktif saat ada agenda atau kegiatan besar', detail: 'Menyisihkan waktu penuh untuk acara dan aksi lapangan', icon: Mountain, scores: { pramuka: 5, 'ksr-pmi': 5, mahapeka: 5, teater: 3 } },
+      { id: 'light', label: 'Santai, fleksibel, dan berbasis minat pribadi', detail: 'Berkegiatan tanpa tekanan, sesuai waktu luang Anda', icon: Lightbulb, scores: { suaka: 4, srd: 4, lpik: 4, wsc: 3, likm: 3, lpb: 3 } },
     ],
   },
 ];
@@ -497,7 +557,7 @@ function App() {
       {view === 'login' && (
         <main className="login-page">
           <div className="container login-layout">
-            <div className="login-intro"><span className="eyebrow-label">SURVEI MINAT UKM/UKK</span><h1>Mulai dengan<br /><em>identitas Anda.</em></h1><p>Masukkan nama dan username untuk mengikuti survei rekomendasi kegiatan mahasiswa di UIN Sunan Gunung Djati Bandung.</p><div className="login-benefits"><div><strong>25</strong><span>pilihan UKM dan UKK</span></div><div><strong>12</strong><span>pertanyaan terarah</span></div><div><strong>03</strong><span>rekomendasi terbaik</span></div></div></div>
+            <div className="login-intro"><span className="eyebrow-label">SURVEI MINAT UKM/UKK</span><h1>Mulai dengan<br /><em>identitas Anda.</em></h1><p>Masukkan nama dan username untuk mengikuti survei rekomendasi kegiatan mahasiswa di UIN Sunan Gunung Djati Bandung.</p><div className="login-benefits"><div><strong>25</strong><span>pilihan UKM dan UKK</span></div><div><strong>17</strong><span>pertanyaan terarah</span></div><div><strong>03</strong><span>rekomendasi terbaik</span></div></div></div>
             <form className="login-card" onSubmit={handleLogin}><div className="login-card-header"><span className="eyebrow-label">AKSES PESERTA</span><h2>Lengkapi data Anda</h2><p>Data ini digunakan untuk menampilkan nama pada survei dan hasil rekomendasi.</p></div><label className="field-label" htmlFor="login-name">Nama lengkap<input id="login-name" name="name" type="text" value={loginName} onChange={(event) => setLoginName(event.target.value)} placeholder="Masukkan nama lengkap" autoComplete="name" /></label><label className="field-label" htmlFor="login-username">Username<input id="login-username" name="username" type="text" value={loginUsername} onChange={(event) => setLoginUsername(event.target.value)} placeholder="Masukkan username" autoComplete="username" /></label>{loginError && <p className="login-error">{loginError}</p>}<button className="button-primary full-width" type="submit">Masuk dan mulai survei <ArrowRight size={17} /></button><button className="login-back" type="button" onClick={backToHome}><ArrowLeft size={16} /> Kembali ke halaman utama</button></form>
           </div>
         </main>
@@ -530,7 +590,7 @@ function App() {
                   <p className="card-kicker">Profil Anda menunjukkan kecocokan dengan ruang yang</p>
                   <h2>aktif, hangat,<br /><span>dan penuh makna.</span></h2>
                   <div className="card-divider" />
-                  <div className="card-bottom"><span><strong>04</strong> psikotes</span><span><strong>08</strong> minat</span></div>
+                  <div className="card-bottom"><span><strong>06</strong> psikotes</span><span><strong>11</strong> minat</span></div>
                 </div>
                 <div className="floating-note note-bottom"><div className="tiny-check"><Check size={12} /></div><span>tidak ada jawaban benar atau salah</span></div>
                 <div className="visual-stamp"><span>UIN</span><strong>SGD</strong><small>BANDUNG</small></div>
@@ -566,7 +626,7 @@ function App() {
         </main>
       )}
 
-      {view === 'quiz' && <main className="quiz-page"><div className="container quiz-container"><div className="quiz-top"><button className="back-button" onClick={previousQuestion}><ArrowLeft size={17} /> Kembali</button><div className="quiz-meta"><span>MENEMUKAN UKM ANDA</span><span className="quiz-user">Dikerjakan oleh: {userName} (@{userUsername})</span><span>{String(currentQuestion + 1).padStart(2, '0')} / {String(questions.length).padStart(2, '0')}</span></div></div><div className="progress-track"><span style={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }} /></div><div className="quiz-layout"><div className="quiz-intro"><span className="eyebrow-label">{question.eyebrow}</span><h1>{question.title}</h1><p>{question.description}</p><div className="quiz-side-note"><Sparkles size={17} /><span>Jawablah berdasarkan diri Anda saat ini, bukan berdasarkan harapan orang lain.</span></div>{currentQuestion < 4 && <div className="quiz-disclaimer"><ShieldCheck size={15} /><span>Bagian ini adalah psikotes reflektif ringan untuk membantu pemetaan UKM, bukan diagnosis psikologis.</span></div>}</div><div className="options-panel"><div className="option-list">{question.options.map((option, index) => { const Icon = option.icon; const isSelected = selectedOption === option.id; return <button className={`quiz-option ${isSelected ? 'selected' : ''}`} key={option.id} onClick={() => chooseOption(option.id)}><span className="option-number">0{index + 1}</span><span className="option-icon"><Icon size={21} /></span><span className="option-copy"><strong>{option.label}</strong><small>{option.detail}</small></span><span className="option-check">{isSelected && <Check size={16} />}</span></button>; })}</div><div className="quiz-footer"><span>{selectedOption ? 'Pilihan Anda telah tersimpan.' : 'Pilih satu jawaban untuk melanjutkan.'}</span><button className="button-primary" disabled={!selectedOption} onClick={nextQuestion}>{currentQuestion === questions.length - 1 ? 'Lihat hasil rekomendasi' : 'Lanjutkan'} <ArrowRight size={17} /></button></div></div></div></div></main>}
+      {view === 'quiz' && <main className="quiz-page"><div className="container quiz-container"><div className="quiz-top"><button className="back-button" onClick={previousQuestion}><ArrowLeft size={17} /> Kembali</button><div className="quiz-meta"><span>MENEMUKAN UKM ANDA</span><span className="quiz-user">Dikerjakan oleh: {userName} (@{userUsername})</span><span>{String(currentQuestion + 1).padStart(2, '0')} / {String(questions.length).padStart(2, '0')}</span></div></div><div className="progress-track"><span style={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }} /></div><div className="quiz-layout"><div className="quiz-intro"><span className="eyebrow-label">{question.eyebrow}</span><h1>{question.title}</h1><p>{question.description}</p><div className="quiz-side-note"><Sparkles size={17} /><span>Jawablah berdasarkan diri Anda saat ini, bukan berdasarkan harapan orang lain.</span></div>{currentQuestion < 6 && <div className="quiz-disclaimer"><ShieldCheck size={15} /><span>Bagian ini adalah psikotes reflektif ringan untuk membantu pemetaan UKM, bukan diagnosis psikologis.</span></div>}</div><div className="options-panel"><div className="option-list">{question.options.map((option, index) => { const Icon = option.icon; const isSelected = selectedOption === option.id; return <button className={`quiz-option ${isSelected ? 'selected' : ''}`} key={option.id} onClick={() => chooseOption(option.id)}><span className="option-number">0{index + 1}</span><span className="option-icon"><Icon size={21} /></span><span className="option-copy"><strong>{option.label}</strong><small>{option.detail}</small></span><span className="option-check">{isSelected && <Check size={16} />}</span></button>; })}</div><div className="quiz-footer"><span>{selectedOption ? 'Pilihan Anda telah tersimpan.' : 'Pilih satu jawaban untuk melanjutkan.'}</span><button className="button-primary" disabled={!selectedOption} onClick={nextQuestion}>{currentQuestion === questions.length - 1 ? 'Lihat hasil rekomendasi' : 'Lanjutkan'} <ArrowRight size={17} /></button></div></div></div></div></main>}
 
       {view === 'result' && <main className="result-page"><div className="result-hero"><div className="container result-heading"><span className="eyebrow-pill"><span className="pulse-dot" /> Profil UKM Anda telah dianalisis</span><h1>Ruang yang sesuai<br /><em>menanti langkah Anda.</em></h1><p>Hasil ini menggabungkan profil psikotes reflektif dan minat Anda untuk menemukan tiga UKM atau UKK yang paling selaras dengan potensi serta cara Anda berkembang.</p><div className="result-user">Survei dikerjakan oleh <strong>{userName}</strong> <span>(@{userUsername})</span></div><div className="result-summary"><span><strong>{questions.length}</strong> jawaban dianalisis</span><span className="summary-separator" /><span><strong>25</strong> UKM/UKK dipertimbangkan</span></div></div></div><div className="container result-content"><div className="result-list">{rankedResults.slice(0, 3).map((result, index) => { const category = categories.find((item) => item.id === result.ukm.category); const Icon = category?.icon ?? Compass; const topScore = rankedResults[0]?.score || 1;
     const match = Math.min(98, Math.max(55, Math.round(64 + (result.score / topScore) * 32))); return <article className={`result-card rank-${index + 1}`} key={result.ukm.id}><div className="result-rank">0{index + 1}</div><div className={`result-icon ${category?.tone ?? 'navy'}`}><Icon size={26} /></div><div className="result-details"><div className="result-card-label">REKOMENDASI {index === 0 ? 'UTAMA' : 'ALTERNATIF'}</div><h2>{result.ukm.name}</h2><span className="result-category">{category?.label}</span><p>{result.ukm.description}</p><div className="result-reason"><strong>Kenapa masuk Top 3</strong><p>{getMatchReason(result.ukm, answers)}</p></div><div className="keyword-row">{result.ukm.keywords.map((keyword) => <span key={keyword}>{keyword}</span>)}</div></div><div className="match-score"><strong>{match}%</strong><span>kecocokan</span><div className="match-bar"><span style={{ width: `${match}%` }} /></div></div></article>; })}</div><aside className="result-aside"><div className="aside-card"><span className="eyebrow-label">CATATAN KECIL</span><h3>Rekomendasi ini merupakan titik awal, bukan batas pilihan.</h3><p>Hadiri kegiatan penerimaan anggota, berdiskusilah dengan anggota UKM, kemudian kenali suasananya secara langsung. Anda dapat memilih lebih dari satu UKM.</p><div className="aside-line" /><span className="aside-signature">temu — untuk mendukung langkah awal Anda</span></div><button className="button-primary full-width" onClick={startQuiz}><RotateCcw size={17} /> Ulangi tes</button><button className="button-outline full-width" onClick={backToHome}>Lihat seluruh UKM <ArrowRight size={17} /></button></aside></div></main>}
