@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import type { FormEvent } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import {
   ArrowLeft,
@@ -34,7 +35,7 @@ import {
   Zap,
 } from 'lucide-react';
 
-type View = 'home' | 'quiz' | 'result';
+type View = 'home' | 'login' | 'quiz' | 'result';
 type ScoreMap = Record<string, number>;
 
 type Category = {
@@ -112,6 +113,13 @@ const categories: Category[] = [
     icon: Leaf,
     tone: 'forest',
   },
+  {
+    id: 'ukk',
+    label: 'UKK Universitas',
+    description: 'Unit kegiatan khusus yang terbuka untuk seluruh fakultas.',
+    icon: ShieldCheck,
+    tone: 'navy',
+  },
 ];
 
 const ukms: Ukm[] = [
@@ -122,12 +130,12 @@ const ukms: Ukm[] = [
   { id: 'wsc', name: 'WSC', category: 'pengembangan', description: 'Kajian perempuan, pemberdayaan, kesetaraan, dan isu-isu sosial.', keywords: ['sosial', 'kesetaraan', 'kajian'] },
   { id: 'likm', name: 'LIKM', category: 'pengembangan', description: 'Pengembangan kreativitas, inovasi, dan kemampuan kewirausahaan mahasiswa.', keywords: ['bisnis', 'inovasi', 'kreatif'] },
   { id: 'lpb', name: 'LPB', category: 'pengembangan', description: 'Pembinaan dan pengembangan kemampuan bahasa mahasiswa.', keywords: ['bahasa', 'komunikasi', 'percaya diri'] },
-  { id: 'bkc', name: 'BKC', category: 'olahraga', description: 'Karate untuk teknik, kedisiplinan, kebugaran, dan prestasi.', keywords: ['karate', 'fokus', 'prestasi'] },
+  { id: 'bkc', name: 'BKC', category: 'bela-diri', description: 'Karate untuk teknik, kedisiplinan, kebugaran, dan prestasi.', keywords: ['karate', 'fokus', 'prestasi'] },
   { id: 'fabbis', name: 'FABBIS', category: 'olahraga', description: 'Wadah berlatih bola basket, mengembangkan kemampuan, dan berkompetisi.', keywords: ['basket', 'tim', 'kompetisi'] },
   { id: 'ivmu', name: 'IVMU', category: 'olahraga', description: 'Bola voli untuk kemampuan bermain, kerja sama tim, dan prestasi.', keywords: ['voli', 'tim', 'aktif'] },
   { id: 'liga', name: 'LIGA', category: 'olahraga', description: 'Sepak bola untuk keterampilan, kebugaran, dan kerja sama tim.', keywords: ['sepak bola', 'tim', 'kebugaran'] },
   { id: 'perbama', name: 'PERBAMA', category: 'olahraga', description: 'Bulu tangkis untuk mengembangkan kemampuan dan mengikuti kompetisi.', keywords: ['badminton', 'kompetisi', 'aktif'] },
-  { id: 'taekwondo', name: 'Tae Kwon Do', category: 'olahraga', description: 'Bela diri Korea untuk teknik, kedisiplinan, kebugaran, dan prestasi.', keywords: ['taekwondo', 'disiplin', 'fisik'] },
+  { id: 'taekwondo', name: 'Tae Kwon Do', category: 'bela-diri', description: 'Bela diri Korea untuk teknik, kedisiplinan, kebugaran, dan prestasi.', keywords: ['taekwondo', 'disiplin', 'fisik'] },
   { id: 'gahaki', name: 'PS GAHAKI', category: 'bela-diri', description: 'Latihan bela diri, pembinaan fisik, kedisiplinan, dan ketangguhan.', keywords: ['bela diri', 'fisik', 'mental'] },
   { id: 'pskm', name: 'PSKM', category: 'bela-diri', description: 'Mengembangkan kemampuan bela diri sekaligus membangun disiplin dan mental.', keywords: ['bela diri', 'mental', 'fokus'] },
   { id: 'tadjimalela', name: 'TADJIMALELA', category: 'bela-diri', description: 'Pencak silat, kedisiplinan, dan pelestarian budaya.', keywords: ['silat', 'budaya', 'tradisi'] },
@@ -136,6 +144,10 @@ const ukms: Ukm[] = [
   { id: 'psm', name: 'PSM', category: 'seni', description: 'Musik vokal, harmonisasi suara, dan penampilan paduan suara.', keywords: ['vokal', 'musik', 'panggung'] },
   { id: 'teater', name: 'TEATER AWAL', category: 'seni', description: 'Seni peran, drama, pementasan, dan ekspresi panggung.', keywords: ['akting', 'drama', 'ekspresi'] },
   { id: 'mahapeka', name: 'MAHAPEKA', category: 'alam', description: 'Kegiatan alam terbuka, pelestarian lingkungan, dan kepedulian terhadap alam.', keywords: ['outdoor', 'lingkungan', 'petualangan'] },
+  { id: 'menwa', name: 'Resimen Mahasiswa (Menwa)', category: 'ukk', description: 'Pengembangan kepemimpinan, bela negara, disiplin, serta latihan upacara dan lapangan.', keywords: ['kepemimpinan', 'disiplin', 'bela negara'] },
+  { id: 'pramuka', name: 'Pramuka', category: 'ukk', description: 'Pembentukan karakter, solidaritas sosial, kegiatan alam terbuka, dan pengabdian masyarakat.', keywords: ['karakter', 'sosial', 'pengabdian'] },
+  { id: 'kopma', name: 'Koperasi Mahasiswa (Kopma)', category: 'ukk', description: 'Kewirausahaan kampus, operasional bisnis, dan pengembangan ekonomi koperasi.', keywords: ['wirausaha', 'bisnis', 'ekonomi'] },
+  { id: 'ksr-pmi', name: 'KSR PMI', category: 'ukk', description: 'Kegiatan kemanusiaan, pertolongan pertama, tanggap darurat, donor darah, dan layanan kesehatan masyarakat.', keywords: ['kemanusiaan', 'kesehatan', 'relawan'] },
 ];
 
 const questions: QuizQuestion[] = [
@@ -145,10 +157,10 @@ const questions: QuizQuestion[] = [
     title: 'Saat mendapat tugas baru yang belum pernah Anda lakukan, apa yang paling mungkin Anda lakukan?',
     description: 'Pilih kecenderungan yang paling sering muncul dalam diri Anda. Ini adalah refleksi ringan, bukan diagnosis psikologis.',
     options: [
-      { id: 'step-by-step', label: 'Menyusun langkah kecil lalu mengerjakannya satu per satu', detail: 'Anda nyaman dengan struktur, konsistensi, dan progres yang jelas', icon: Target, scores: { bkc: 3, taekwondo: 3, gahaki: 3, pskm: 3, pspspb: 3, psm: 2 } },
+      { id: 'step-by-step', label: 'Menyusun langkah kecil lalu mengerjakannya satu per satu', detail: 'Anda nyaman dengan struktur, konsistensi, dan progres yang jelas', icon: Target, scores: { bkc: 3, taekwondo: 3, gahaki: 3, pskm: 3, pspspb: 3, psm: 2, menwa: 5, pramuka: 3 } },
       { id: 'understand', label: 'Mencari sudut pandang dan memahami konteks sebelum mengambil kesimpulan', detail: 'Anda cenderung melihat gambaran besar sebelum mengambil kesimpulan', icon: Brain, scores: { lpik: 5, pupq: 4, wsc: 4, suaka: 2 } },
       { id: 'invent', label: 'Membuat ide dan mencoba cara yang belum biasa', detail: 'Anda berkembang saat diberi ruang untuk bereksperimen', icon: Lightbulb, scores: { likm: 6, srd: 5, teater: 2 } },
-      { id: 'together', label: 'Mengajak orang lain berdiskusi atau bergerak bersama', detail: 'Anda menemukan energi dari kolaborasi dan hubungan yang dekat', icon: Users, scores: { ldm: 3, wsc: 4, fabbis: 3, ivmu: 3, liga: 3, psm: 2 } },
+      { id: 'together', label: 'Mengajak orang lain berdiskusi atau bergerak bersama', detail: 'Anda menemukan energi dari kolaborasi dan hubungan yang dekat', icon: Users, scores: { ldm: 3, wsc: 4, fabbis: 3, ivmu: 3, liga: 3, psm: 2, pramuka: 5, ksr-pmi: 4, kopma: 3 } },
     ],
   },
   {
@@ -159,7 +171,7 @@ const questions: QuizQuestion[] = [
     options: [
       { id: 'welcome', label: 'Berinteraksi dan membuat orang merasa diterima', detail: 'Anda peka pada suasana dan senang membangun koneksi', icon: Handshake, scores: { ldm: 4, wsc: 5, psm: 3, lpb: 2 } },
       { id: 'observe', label: 'Mengamati detail lalu mengubahnya menjadi cerita', detail: 'Anda tertarik pada momen, sudut pandang, dan hal yang sering terlewat', icon: Camera, scores: { suaka: 6, srd: 3, wsc: 2 } },
-      { id: 'move', label: 'Bergerak aktif dengan target yang jelas', detail: 'Anda menikmati ritme yang cepat, latihan, dan tantangan nyata', icon: Dumbbell, scores: { fabbis: 4, ivmu: 4, liga: 4, perbama: 4, bkc: 3, taekwondo: 3 } },
+      { id: 'move', label: 'Bergerak aktif dengan target yang jelas', detail: 'Anda menikmati ritme yang cepat, latihan, dan tantangan nyata', icon: Dumbbell, scores: { fabbis: 4, ivmu: 4, liga: 4, perbama: 4 } },
       { id: 'explore', label: 'Mencoba hal baru di luar rutinitas', detail: 'Rasa ingin tahu Anda berkembang ketika berada di lingkungan yang berbeda', icon: Mountain, scores: { mahapeka: 6, tadjimalela: 2, likm: 2 } },
     ],
   },
@@ -181,10 +193,10 @@ const questions: QuizQuestion[] = [
     title: 'Ketika menghadapi situasi yang menantang, bagaimana kecenderungan Anda?',
     description: 'Tidak ada tipe yang lebih baik. Setiap kecenderungan bisa menjadi kekuatan di UKM yang berbeda.',
     options: [
-      { id: 'consistent', label: 'Tetap berlatih dan memperbaiki diri sedikit demi sedikit', detail: 'Anda meyakini bahwa hasil yang baik dibangun melalui kebiasaan yang konsisten', icon: RotateCcw, scores: { bkc: 5, taekwondo: 5, gahaki: 5, pskm: 5, pspspb: 5, perbama: 2 } },
-      { id: 'communicate', label: 'Mencari teman bicara dan membangun dukungan', detail: 'Anda berkembang optimal ketika dapat berbagi peran dan saling memberikan dukungan', icon: Users, scores: { ldm: 3, wsc: 5, psm: 3, fabbis: 3, ivmu: 3, liga: 3 } },
+      { id: 'consistent', label: 'Tetap berlatih dan memperbaiki diri sedikit demi sedikit', detail: 'Anda meyakini bahwa hasil yang baik dibangun melalui kebiasaan yang konsisten', icon: RotateCcw, scores: { bkc: 5, taekwondo: 5, gahaki: 5, pskm: 5, pspspb: 5, perbama: 2, menwa: 6, pramuka: 3 } },
+      { id: 'communicate', label: 'Mencari teman bicara dan membangun dukungan', detail: 'Anda berkembang optimal ketika dapat berbagi peran dan saling memberikan dukungan', icon: Users, scores: { ldm: 3, wsc: 5, psm: 3, fabbis: 3, ivmu: 3, liga: 3, pramuka: 4, ksr-pmi: 5, kopma: 3 } },
       { id: 'analyze', label: 'Menjaga tenang, mengamati, lalu menyusun strategi', detail: 'Anda nyaman menggunakan pemahaman sebelum bertindak', icon: Brain, scores: { lpik: 5, pupq: 4, suaka: 3, wsc: 3 } },
-      { id: 'face-it', label: 'Menghadapinya langsung dengan keberanian', detail: 'Anda memperoleh banyak pengalaman ketika berani keluar dari zona nyaman', icon: ShieldCheck, scores: { mahapeka: 4, bkc: 4, taekwondo: 4, gahaki: 4, pskm: 4, pspspb: 4, teater: 2 } },
+      { id: 'face-it', label: 'Menghadapinya langsung dengan keberanian', detail: 'Anda memperoleh banyak pengalaman ketika berani keluar dari zona nyaman', icon: ShieldCheck, scores: { mahapeka: 4, bkc: 4, taekwondo: 4, gahaki: 4, pskm: 4, pspspb: 4, teater: 2, menwa: 5 } },
     ],
   },
   {
@@ -206,9 +218,9 @@ const questions: QuizQuestion[] = [
     description: 'Bayangkan tugas kelompok atau kegiatan orientasi di kampus.',
     options: [
       { id: 'storyteller', label: 'Mencari cerita dan menyampaikannya', detail: 'Mewawancarai, menulis, mendokumentasikan, atau berbicara', icon: Newspaper, scores: { suaka: 7, lpb: 3, wsc: 2 } },
-      { id: 'connector', label: 'Menyatukan anggota dan menjaga suasana', detail: 'Mendengarkan, mengajak, dan memastikan seluruh anggota terlibat', icon: Handshake, scores: { ldm: 3, wsc: 6, likm: 3, psm: 2 } },
+      { id: 'connector', label: 'Menyatukan anggota dan menjaga suasana', detail: 'Mendengarkan, mengajak, dan memastikan seluruh anggota terlibat', icon: Handshake, scores: { ldm: 3, wsc: 6, likm: 3, psm: 2, pramuka: 4, ksr-pmi: 4, kopma: 3 } },
       { id: 'performer', label: 'Berbicara di hadapan audiens dan menghidupkan suasana', detail: 'Menghadirkan energi, ekspresi, dan keberanian untuk tampil', icon: Mic2, scores: { teater: 7, psm: 6, lpb: 2 } },
-      { id: 'strategist', label: 'Menyusun rencana dan mengejar target', detail: 'Fokus pada strategi, disiplin, dan hasil terbaik', icon: Target, scores: { bkc: 4, taekwondo: 4, likm: 4, fabbis: 3 } },
+      { id: 'strategist', label: 'Menyusun rencana dan mengejar target', detail: 'Fokus pada strategi, disiplin, dan hasil terbaik', icon: Target, scores: { likm: 4, fabbis: 3, menwa: 4, kopma: 4 } },
     ],
   },
   {
@@ -218,7 +230,7 @@ const questions: QuizQuestion[] = [
     description: 'Pilih kemampuan yang ingin Anda bawa dari kampus ke masa depan.',
     options: [
       { id: 'communication', label: 'Komunikasi dan percaya diri', detail: 'Berani menyampaikan ide dengan bahasa yang lebih kuat', icon: Languages, scores: { lpb: 7, suaka: 4, teater: 3, wsc: 2 } },
-      { id: 'discipline', label: 'Disiplin, stamina, dan ketahanan mental', detail: 'Membangun rutinitas yang meningkatkan ketangguhan Anda', icon: ShieldCheck, scores: { bkc: 6, taekwondo: 6, gahaki: 5, pskm: 5, pspspb: 5 } },
+      { id: 'discipline', label: 'Disiplin, stamina, dan ketahanan mental', detail: 'Membangun rutinitas yang meningkatkan ketangguhan Anda', icon: ShieldCheck, scores: { bkc: 6, taekwondo: 6, gahaki: 5, pskm: 5, pspspb: 5, menwa: 5 } },
       { id: 'creative', label: 'Kreativitas dan portofolio karya', detail: 'Punya karya nyata yang bisa terus dikembangkan', icon: Palette, scores: { srd: 7, likm: 5, suaka: 3, teater: 2 } },
       { id: 'knowledge', label: 'Wawasan dan kedalaman berpikir', detail: 'Memahami isu, nilai, dan gagasan secara lebih kritis', icon: Brain, scores: { lpik: 7, pupq: 5, wsc: 4, ldm: 3 } },
     ],
@@ -229,9 +241,9 @@ const questions: QuizQuestion[] = [
     title: 'Lingkungan seperti apa yang ingin Anda temukan di kampus?',
     description: 'Pilih atmosfer yang membuat Anda nyaman untuk berkembang.',
     options: [
-      { id: 'warm', label: 'Hangat, reflektif, dan berlandaskan nilai', detail: 'Teman diskusi yang saling menguatkan dalam kebaikan', icon: Heart, scores: { ldm: 6, pupq: 5, lpik: 4 } },
-      { id: 'dynamic', label: 'Dinamis, kritis, dan penuh gagasan', detail: 'Bertemu orang yang suka berdiskusi dan membuat perubahan', icon: Zap, scores: { wsc: 6, suaka: 5, likm: 4 } },
-      { id: 'competitive', label: 'Solid, aktif, dan suka tantangan', detail: 'Memiliki target bersama dan merayakan kemajuan tim', icon: Users, scores: { fabbis: 5, ivmu: 5, liga: 5, perbama: 4 } },
+      { id: 'warm', label: 'Hangat, reflektif, dan berlandaskan nilai', detail: 'Teman diskusi yang saling menguatkan dalam kebaikan', icon: Heart, scores: { ldm: 6, pupq: 5, lpik: 4, pramuka: 3, ksr-pmi: 3 } },
+      { id: 'dynamic', label: 'Dinamis, kritis, dan penuh gagasan', detail: 'Bertemu orang yang suka berdiskusi dan membuat perubahan', icon: Zap, scores: { wsc: 6, suaka: 5, likm: 4, kopma: 3 } },
+      { id: 'competitive', label: 'Solid, aktif, dan suka tantangan', detail: 'Memiliki target bersama dan merayakan kemajuan tim', icon: Users, scores: { fabbis: 5, ivmu: 5, liga: 5, perbama: 4, menwa: 3 } },
       { id: 'expressive', label: 'Ekspresif, kreatif, dan suportif', detail: 'Memiliki ruang untuk bereksperimen secara terbuka', icon: Sparkles, scores: { srd: 5, psm: 5, teater: 6 } },
     ],
   },
@@ -242,8 +254,8 @@ const questions: QuizQuestion[] = [
     description: 'Jawaban ini membantu kami memahami nilai yang paling penting bagi Anda.',
     options: [
       { id: 'islamic', label: 'Pembinaan keislaman dan kehidupan yang lebih baik', detail: 'Mengajak diri sendiri dan orang lain untuk bertumbuh', icon: BookOpen, scores: { ldm: 5, pupq: 6, lpik: 5 } },
-      { id: 'social', label: 'Keadilan sosial dan pemberdayaan', detail: 'Memahami isu di sekitar dan ikut menciptakan ruang yang setara', icon: Heart, scores: { wsc: 8, suaka: 2 } },
-      { id: 'environment', label: 'Lingkungan dan keberlanjutan', detail: 'Menjaga alam lewat aksi dan pengalaman langsung', icon: Leaf, scores: { mahapeka: 8 } },
+      { id: 'social', label: 'Keadilan sosial dan pemberdayaan', detail: 'Memahami isu di sekitar dan ikut menciptakan ruang yang setara', icon: Heart, scores: { wsc: 8, suaka: 2, ksr-pmi: 5, pramuka: 4 } },
+      { id: 'environment', label: 'Lingkungan dan keberlanjutan', detail: 'Menjaga alam lewat aksi dan pengalaman langsung', icon: Leaf, scores: { mahapeka: 8, pramuka: 5 } },
       { id: 'culture', label: 'Seni, budaya, dan ekspresi lokal', detail: 'Merawat identitas sambil membuat karya yang relevan', icon: PenLine, scores: { tadjimalela: 5, srd: 4, teater: 3, psm: 3 } },
     ],
   },
@@ -267,7 +279,7 @@ const questions: QuizQuestion[] = [
     options: [
       { id: 'stage', label: 'Memiliki kesempatan tampil yang membanggakan', detail: 'Merasakan panggung, sorotan, dan apresiasi dari karya', icon: Mic2, scores: { psm: 7, teater: 7, suaka: 2 } },
       { id: 'match', label: 'Membawa tim bertanding dan berprestasi', detail: 'Berlatih bersama, berkompetisi, dan menang sebagai tim', icon: Trophy, scores: { fabbis: 6, ivmu: 6, liga: 6, perbama: 6 } },
-      { id: 'impact', label: 'Membuat program yang berdampak', detail: 'Terlibat dalam gerakan yang bermanfaat untuk sekitar', icon: Handshake, scores: { ldm: 4, wsc: 6, likm: 5, mahapeka: 4 } },
+      { id: 'impact', label: 'Membuat program yang berdampak', detail: 'Terlibat dalam gerakan yang bermanfaat untuk sekitar', icon: Handshake, scores: { ldm: 4, wsc: 6, likm: 5, mahapeka: 4, pramuka: 5, kopma: 4, ksr-pmi: 5 } },
       { id: 'adventure', label: 'Menaklukkan pengalaman di luar ruang', detail: 'Menguji diri, belajar dari alam, dan pulang dengan cerita', icon: Mountain, scores: { mahapeka: 8, gahaki: 2 } },
     ],
   },
@@ -285,12 +297,51 @@ const questions: QuizQuestion[] = [
   },
 ];
 
+const ukmFocus: Record<string, string> = {
+  keagamaan: 'pembinaan keislaman dan pendalaman wawasan',
+  pengembangan: 'komunikasi, gagasan, dan pengembangan diri',
+  olahraga: 'latihan, kebugaran, dan kerja sama tim',
+  'bela-diri': 'disiplin, keberanian, dan ketahanan fisik',
+  seni: 'kreativitas dan ekspresi',
+  alam: 'kegiatan luar ruang dan kepedulian lingkungan',
+  menwa: 'kepemimpinan, disiplin, dan bela negara',
+  pramuka: 'pembentukan karakter, solidaritas sosial, dan kegiatan alam',
+  kopma: 'kewirausahaan dan pengelolaan kegiatan ekonomi',
+  'ksr-pmi': 'kemanusiaan, pertolongan pertama, dan layanan masyarakat',
+};
+
+function getMatchReason(ukm: Ukm, answers: Record<string, string>): string {
+  const matchedAnswers = questions
+    .map((question) => {
+      const answer = question.options.find((option) => option.id === answers[question.id]);
+      return { label: answer?.label, score: answer?.scores[ukm.id] ?? 0 };
+    })
+    .filter((answer): answer is { label: string; score: number } => Boolean(answer.label) && answer.score > 0)
+    .sort((first, second) => second.score - first.score)
+    .slice(0, 2)
+    .map((answer) => answer.label);
+
+  const selectedText = matchedAnswers.length > 1
+    ? `Anda memilih “${matchedAnswers[0]}” dan “${matchedAnswers[1]}”`
+    : matchedAnswers[0]
+      ? `Anda memilih “${matchedAnswers[0]}”`
+      : 'Profil jawaban Anda';
+  const focus = ukmFocus[ukm.id] ?? ukmFocus[ukm.category] ?? 'pengembangan minat dan potensi';
+
+  return `${selectedText}, yang selaras dengan fokus ${ukm.name} pada ${focus}.`;
+}
+
 function App() {
   const [view, setView] = useState<View>('home');
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [catalogFilter, setCatalogFilter] = useState('semua');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userName, setUserName] = useState('');
+  const [loginName, setLoginName] = useState('');
+  const [loginUsername, setLoginUsername] = useState('');
+  const [loginError, setLoginError] = useState('');
 
   const question = questions[currentQuestion];
   const selectedOption = answers[question?.id];
@@ -320,11 +371,41 @@ function App() {
     ? ukms
     : ukms.filter((ukm) => ukm.category === catalogFilter);
 
+  const openLogin = () => {
+    setLoginError('');
+    setView('login');
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const startQuiz = () => {
+    if (!isLoggedIn) {
+      openLogin();
+      return;
+    }
     setAnswers({});
     setCurrentQuestion(0);
     setView('quiz');
     setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLogin = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const name = loginName.trim();
+    const username = loginUsername.trim();
+
+    if (!name || !username) {
+      setLoginError('Nama dan username wajib diisi sebelum melanjutkan.');
+      return;
+    }
+
+    setUserName(name);
+    setIsLoggedIn(true);
+    setLoginError('');
+    setAnswers({});
+    setCurrentQuestion(0);
+    setView('quiz');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -380,6 +461,7 @@ function App() {
           </nav>
 
           <div className="header-actions">
+            {isLoggedIn ? <span className="logged-user">Halo, {userName}</span> : <button className="login-trigger" onClick={openLogin}>Masuk</button>}
             <button className="header-cta" onClick={startQuiz}>Mulai asesmen <ArrowRight size={16} /></button>
             <button className="menu-button" onClick={() => setMobileMenuOpen((open) => !open)} aria-label="Buka menu">
               {mobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
@@ -387,6 +469,15 @@ function App() {
           </div>
         </div>
       </header>
+
+      {view === 'login' && (
+        <main className="login-page">
+          <div className="container login-layout">
+            <div className="login-intro"><span className="eyebrow-label">SURVEI MINAT UKM/UKK</span><h1>Mulai dengan<br /><em>identitas Anda.</em></h1><p>Masukkan nama dan username untuk mengikuti survei rekomendasi kegiatan mahasiswa di UIN Sunan Gunung Djati Bandung.</p><div className="login-benefits"><div><strong>25</strong><span>pilihan UKM dan UKK</span></div><div><strong>12</strong><span>pertanyaan terarah</span></div><div><strong>03</strong><span>rekomendasi terbaik</span></div></div></div>
+            <form className="login-card" onSubmit={handleLogin}><div className="login-card-header"><span className="eyebrow-label">AKSES PESERTA</span><h2>Lengkapi data Anda</h2><p>Data ini digunakan untuk menampilkan nama pada survei dan hasil rekomendasi.</p></div><label className="field-label" htmlFor="login-name">Nama lengkap<input id="login-name" name="name" type="text" value={loginName} onChange={(event) => setLoginName(event.target.value)} placeholder="Masukkan nama lengkap" autoComplete="name" /></label><label className="field-label" htmlFor="login-username">Username<input id="login-username" name="username" type="text" value={loginUsername} onChange={(event) => setLoginUsername(event.target.value)} placeholder="Masukkan username" autoComplete="username" /></label>{loginError && <p className="login-error">{loginError}</p>}<button className="button-primary full-width" type="submit">Masuk dan mulai survei <ArrowRight size={17} /></button><button className="login-back" type="button" onClick={backToHome}><ArrowLeft size={16} /> Kembali ke halaman utama</button></form>
+          </div>
+        </main>
+      )}
 
       {view === 'home' && (
         <main>
@@ -434,15 +525,15 @@ function App() {
 
           <section className="categories-section">
             <div className="container">
-              <div className="section-heading split-heading"><div><span className="eyebrow-label">JELAJAHI ARAHMU</span><h2>Enam ruang untuk<br /><em>mengembangkan potensi Anda.</em></h2></div><p>Setiap UKM punya warna dan ritmenya sendiri. Pilih bidang yang paling sesuai dengan minat Anda.</p></div>
+              <div className="section-heading split-heading"><div><span className="eyebrow-label">JELAJAHI ARAHMU</span><h2>Tujuh ruang untuk<br /><em>mengembangkan potensi Anda.</em></h2></div><p>Setiap UKM punya warna dan ritmenya sendiri. Pilih bidang yang paling sesuai dengan minat Anda.</p></div>
               <div className="category-grid">{categories.map((category) => { const Icon = category.icon; return <button className={`category-card ${category.tone}`} key={category.id} onClick={() => { setCatalogFilter(category.id); document.getElementById('pilihan-ukm')?.scrollIntoView({ behavior: 'smooth' }); }}><span className="category-icon"><Icon size={23} /></span><span className="category-label">{category.label}</span><span className="category-description">{category.description}</span><span className="category-arrow"><ArrowRight size={16} /></span></button>; })}</div>
             </div>
           </section>
 
           <section className="catalog-section" id="pilihan-ukm">
             <div className="container">
-              <div className="catalog-header"><div><span className="eyebrow-label">21 UNIT KEGIATAN MAHASISWA</span><h2>Temukan komunitas<br /><em>yang terasa dekat.</em></h2></div><div className="catalog-tools"><div className="search-note"><Search size={16} /><span>Eksplorasi berdasarkan bidang</span></div><a href="https://uinsgd.ac.id/unit-kegiatan-mahasiswa/" target="_blank" rel="noreferrer" className="catalog-link">Buka daftar resmi <ExternalLink size={14} /></a></div></div>
-              <div className="filter-row"><button className={catalogFilter === 'semua' ? 'filter-chip active' : 'filter-chip'} onClick={() => setCatalogFilter('semua')}>Semua UKM <span>21</span></button>{categories.map((category) => <button className={catalogFilter === category.id ? 'filter-chip active' : 'filter-chip'} key={category.id} onClick={() => setCatalogFilter(category.id)}>{category.label}</button>)}</div>
+              <div className="catalog-header"><div><span className="eyebrow-label">25 UNIT KEGIATAN MAHASISWA</span><h2>Temukan komunitas<br /><em>yang terasa dekat.</em></h2></div><div className="catalog-tools"><div className="search-note"><Search size={16} /><span>Eksplorasi berdasarkan bidang</span></div><a href="https://uinsgd.ac.id/unit-kegiatan-mahasiswa/" target="_blank" rel="noreferrer" className="catalog-link">Buka daftar resmi <ExternalLink size={14} /></a></div></div>
+              <div className="filter-row"><button className={catalogFilter === 'semua' ? 'filter-chip active' : 'filter-chip'} onClick={() => setCatalogFilter('semua')}>Semua UKM <span>25</span></button>{categories.map((category) => <button className={catalogFilter === category.id ? 'filter-chip active' : 'filter-chip'} key={category.id} onClick={() => setCatalogFilter(category.id)}>{category.label}</button>)}</div>
               <div className="ukm-grid">{filteredUkms.map((ukm) => { const category = categories.find((item) => item.id === ukm.category); const Icon = category?.icon ?? Compass; return <article className="ukm-card" key={ukm.id}><div className="ukm-card-top"><span className={`ukm-icon ${category?.tone ?? 'navy'}`}><Icon size={19} /></span><span className="ukm-category">{category?.label}</span></div><h3>{ukm.name}</h3><p>{ukm.description}</p><div className="keyword-row">{ukm.keywords.map((keyword) => <span key={keyword}>{keyword}</span>)}</div></article>; })}</div>
             </div>
           </section>
@@ -451,10 +542,10 @@ function App() {
         </main>
       )}
 
-      {view === 'quiz' && <main className="quiz-page"><div className="container quiz-container"><div className="quiz-top"><button className="back-button" onClick={previousQuestion}><ArrowLeft size={17} /> Kembali</button><div className="quiz-meta"><span>MENEMUKAN UKM ANDA</span><span>{String(currentQuestion + 1).padStart(2, '0')} / {String(questions.length).padStart(2, '0')}</span></div></div><div className="progress-track"><span style={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }} /></div><div className="quiz-layout"><div className="quiz-intro"><span className="eyebrow-label">{question.eyebrow}</span><h1>{question.title}</h1><p>{question.description}</p><div className="quiz-side-note"><Sparkles size={17} /><span>Jawablah berdasarkan diri Anda saat ini, bukan berdasarkan harapan orang lain.</span></div>{currentQuestion < 4 && <div className="quiz-disclaimer"><ShieldCheck size={15} /><span>Bagian ini adalah psikotes reflektif ringan untuk membantu pemetaan UKM, bukan diagnosis psikologis.</span></div>}</div><div className="options-panel"><div className="option-list">{question.options.map((option, index) => { const Icon = option.icon; const isSelected = selectedOption === option.id; return <button className={`quiz-option ${isSelected ? 'selected' : ''}`} key={option.id} onClick={() => chooseOption(option.id)}><span className="option-number">0{index + 1}</span><span className="option-icon"><Icon size={21} /></span><span className="option-copy"><strong>{option.label}</strong><small>{option.detail}</small></span><span className="option-check">{isSelected && <Check size={16} />}</span></button>; })}</div><div className="quiz-footer"><span>{selectedOption ? 'Pilihan Anda telah tersimpan.' : 'Pilih satu jawaban untuk melanjutkan.'}</span><button className="button-primary" disabled={!selectedOption} onClick={nextQuestion}>{currentQuestion === questions.length - 1 ? 'Lihat hasil rekomendasi' : 'Lanjutkan'} <ArrowRight size={17} /></button></div></div></div></div></main>}
+      {view === 'quiz' && <main className="quiz-page"><div className="container quiz-container"><div className="quiz-top"><button className="back-button" onClick={previousQuestion}><ArrowLeft size={17} /> Kembali</button><div className="quiz-meta"><span>MENEMUKAN UKM ANDA</span><span className="quiz-user">Peserta: {userName}</span><span>{String(currentQuestion + 1).padStart(2, '0')} / {String(questions.length).padStart(2, '0')}</span></div></div><div className="progress-track"><span style={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }} /></div><div className="quiz-layout"><div className="quiz-intro"><span className="eyebrow-label">{question.eyebrow}</span><h1>{question.title}</h1><p>{question.description}</p><div className="quiz-side-note"><Sparkles size={17} /><span>Jawablah berdasarkan diri Anda saat ini, bukan berdasarkan harapan orang lain.</span></div>{currentQuestion < 4 && <div className="quiz-disclaimer"><ShieldCheck size={15} /><span>Bagian ini adalah psikotes reflektif ringan untuk membantu pemetaan UKM, bukan diagnosis psikologis.</span></div>}</div><div className="options-panel"><div className="option-list">{question.options.map((option, index) => { const Icon = option.icon; const isSelected = selectedOption === option.id; return <button className={`quiz-option ${isSelected ? 'selected' : ''}`} key={option.id} onClick={() => chooseOption(option.id)}><span className="option-number">0{index + 1}</span><span className="option-icon"><Icon size={21} /></span><span className="option-copy"><strong>{option.label}</strong><small>{option.detail}</small></span><span className="option-check">{isSelected && <Check size={16} />}</span></button>; })}</div><div className="quiz-footer"><span>{selectedOption ? 'Pilihan Anda telah tersimpan.' : 'Pilih satu jawaban untuk melanjutkan.'}</span><button className="button-primary" disabled={!selectedOption} onClick={nextQuestion}>{currentQuestion === questions.length - 1 ? 'Lihat hasil rekomendasi' : 'Lanjutkan'} <ArrowRight size={17} /></button></div></div></div></div></main>}
 
-      {view === 'result' && <main className="result-page"><div className="result-hero"><div className="container result-heading"><span className="eyebrow-pill"><span className="pulse-dot" /> Profil UKM Anda telah dianalisis</span><h1>Ruang yang sesuai<br /><em>menanti langkah Anda.</em></h1><p>Hasil ini menggabungkan profil psikotes reflektif dan minat Anda untuk menemukan tiga UKM yang paling selaras dengan potensi serta cara Anda berkembang.</p><div className="result-summary"><span><strong>{questions.length}</strong> jawaban dianalisis</span><span className="summary-separator" /><span><strong>21</strong> UKM dipertimbangkan</span></div></div></div><div className="container result-content"><div className="result-list">{rankedResults.slice(0, 3).map((result, index) => { const category = categories.find((item) => item.id === result.ukm.category); const Icon = category?.icon ?? Compass; const topScore = rankedResults[0]?.score || 1;
-    const match = Math.min(98, Math.max(55, Math.round(64 + (result.score / topScore) * 32))); return <article className={`result-card rank-${index + 1}`} key={result.ukm.id}><div className="result-rank">0{index + 1}</div><div className={`result-icon ${category?.tone ?? 'navy'}`}><Icon size={26} /></div><div className="result-details"><div className="result-card-label">REKOMENDASI {index === 0 ? 'UTAMA' : 'ALTERNATIF'}</div><h2>{result.ukm.name}</h2><span className="result-category">{category?.label}</span><p>{result.ukm.description}</p><div className="keyword-row">{result.ukm.keywords.map((keyword) => <span key={keyword}>{keyword}</span>)}</div></div><div className="match-score"><strong>{match}%</strong><span>kecocokan</span><div className="match-bar"><span style={{ width: `${match}%` }} /></div></div></article>; })}</div><aside className="result-aside"><div className="aside-card"><span className="eyebrow-label">CATATAN KECIL</span><h3>Rekomendasi ini merupakan titik awal, bukan batas pilihan.</h3><p>Hadiri kegiatan penerimaan anggota, berdiskusilah dengan anggota UKM, kemudian kenali suasananya secara langsung. Anda dapat memilih lebih dari satu UKM.</p><div className="aside-line" /><span className="aside-signature">temu — untuk mendukung langkah awal Anda</span></div><button className="button-primary full-width" onClick={startQuiz}><RotateCcw size={17} /> Ulangi tes</button><button className="button-outline full-width" onClick={backToHome}>Lihat seluruh UKM <ArrowRight size={17} /></button></aside></div></main>}
+      {view === 'result' && <main className="result-page"><div className="result-hero"><div className="container result-heading"><span className="eyebrow-pill"><span className="pulse-dot" /> Profil UKM Anda telah dianalisis</span><h1>Ruang yang sesuai<br /><em>menanti langkah Anda.</em></h1><p>Hasil ini menggabungkan profil psikotes reflektif dan minat Anda untuk menemukan tiga UKM atau UKK yang paling selaras dengan potensi serta cara Anda berkembang.</p><div className="result-user">Hasil survei untuk <strong>{userName}</strong></div><div className="result-summary"><span><strong>{questions.length}</strong> jawaban dianalisis</span><span className="summary-separator" /><span><strong>25</strong> UKM/UKK dipertimbangkan</span></div></div></div><div className="container result-content"><div className="result-list">{rankedResults.slice(0, 3).map((result, index) => { const category = categories.find((item) => item.id === result.ukm.category); const Icon = category?.icon ?? Compass; const topScore = rankedResults[0]?.score || 1;
+    const match = Math.min(98, Math.max(55, Math.round(64 + (result.score / topScore) * 32))); return <article className={`result-card rank-${index + 1}`} key={result.ukm.id}><div className="result-rank">0{index + 1}</div><div className={`result-icon ${category?.tone ?? 'navy'}`}><Icon size={26} /></div><div className="result-details"><div className="result-card-label">REKOMENDASI {index === 0 ? 'UTAMA' : 'ALTERNATIF'}</div><h2>{result.ukm.name}</h2><span className="result-category">{category?.label}</span><p>{result.ukm.description}</p><div className="result-reason"><strong>Kenapa masuk Top 3</strong><p>{getMatchReason(result.ukm, answers)}</p></div><div className="keyword-row">{result.ukm.keywords.map((keyword) => <span key={keyword}>{keyword}</span>)}</div></div><div className="match-score"><strong>{match}%</strong><span>kecocokan</span><div className="match-bar"><span style={{ width: `${match}%` }} /></div></div></article>; })}</div><aside className="result-aside"><div className="aside-card"><span className="eyebrow-label">CATATAN KECIL</span><h3>Rekomendasi ini merupakan titik awal, bukan batas pilihan.</h3><p>Hadiri kegiatan penerimaan anggota, berdiskusilah dengan anggota UKM, kemudian kenali suasananya secara langsung. Anda dapat memilih lebih dari satu UKM.</p><div className="aside-line" /><span className="aside-signature">temu — untuk mendukung langkah awal Anda</span></div><button className="button-primary full-width" onClick={startQuiz}><RotateCcw size={17} /> Ulangi tes</button><button className="button-outline full-width" onClick={backToHome}>Lihat seluruh UKM <ArrowRight size={17} /></button></aside></div></main>}
 
       <footer className="site-footer"><div className="container footer-inner"><div className="footer-brand"><span className="brand-mark"><Compass size={17} /></span><span><strong>temu</strong> <small>UKM UIN SGD</small></span></div><span>Untuk langkah awal Anda di kampus.</span><span>© 2024 Temu UKM</span></div></footer>
     </div>
