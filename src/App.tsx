@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import {
@@ -11,12 +11,14 @@ import {
   ChevronRight,
   CircleHelp,
   Compass,
+  Download,
   Dumbbell,
   ExternalLink,
   Handshake,
   Heart,
   Languages,
   Leaf,
+  LogOut,
   Lightbulb,
   Menu,
   Mic2,
@@ -426,6 +428,7 @@ function App() {
   const [loginName, setLoginName] = useState('');
   const [loginUsername, setLoginUsername] = useState('');
   const [loginError, setLoginError] = useState('');
+  const [pendingSection, setPendingSection] = useState<string | null>(null);
 
   const question = questions[currentQuestion];
   const selectedOption = answers[question?.id];
@@ -485,9 +488,18 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const answeredCount = Object.keys(answers).length;
+  const hasProgress = isLoggedIn && answeredCount > 0 && answeredCount < questions.length;
+
   const startQuiz = () => {
     if (!isLoggedIn) {
       openLogin();
+      return;
+    }
+    if (view === 'home' && hasProgress) {
+      setView('quiz');
+      setMobileMenuOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     setAnswers({});
@@ -545,6 +557,65 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    setUserName('');
+    setUserUsername('');
+    setLoginName('');
+    setLoginUsername('');
+    setLoginError('');
+    setAnswers({});
+    setCurrentQuestion(0);
+    setMobileMenuOpen(false);
+    setView('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleDownloadPdf = async () => {
+    const { downloadResultPdf } = await import('./resultPdf');
+    await downloadResultPdf({
+      name: userName,
+      username: userUsername,
+      recommendations: rankedResults.slice(0, 3).map((result, index) => ({
+        rank: index + 1,
+        name: result.ukm.name,
+        category: categories.find((item) => item.id === result.ukm.category)?.label ?? '',
+        match: result.match,
+        description: result.ukm.description,
+        reason: getMatchReason(result.ukm, answers, index),
+        keywords: result.ukm.keywords,
+      })),
+      answers: questions.map((item) => ({
+        question: item.title,
+        answer: item.options.find((option) => option.id === answers[item.id])?.label ?? '-',
+      })),
+    });
+  };
+
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  // Menu "Cara kerja" dan "Pilihan UKM" berfungsi dari halaman mana pun
+  const goToSection = (id: string) => {
+    setMobileMenuOpen(false);
+    if (view === 'home') {
+      scrollToSection(id);
+      return;
+    }
+    setPendingSection(id);
+    setView('home');
+  };
+
+  useEffect(() => {
+    if (view !== 'home' || !pendingSection) return;
+    const frame = requestAnimationFrame(() => {
+      scrollToSection(pendingSection);
+      setPendingSection(null);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [view, pendingSection]);
+
   const backToHome = () => {
     setView('home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -563,14 +634,14 @@ function App() {
           </button>
 
           <nav className={`main-nav ${mobileMenuOpen ? 'is-open' : ''}`}>
-            <a href="#cara-kerja" onClick={() => setMobileMenuOpen(false)}>Cara kerja</a>
-            <a href="#pilihan-ukm" onClick={() => setMobileMenuOpen(false)}>Pilihan UKM</a>
+            <a href="#cara-kerja" onClick={(event) => { event.preventDefault(); goToSection('cara-kerja'); }}>Cara kerja</a>
+            <a href="#pilihan-ukm" onClick={(event) => { event.preventDefault(); goToSection('pilihan-ukm'); }}>Pilihan UKM</a>
             <a href="https://uinsgd.ac.id/unit-kegiatan-mahasiswa/" target="_blank" rel="noreferrer" onClick={() => setMobileMenuOpen(false)}>Daftar resmi <ExternalLink size={13} /></a>
           </nav>
 
           <div className="header-actions">
-            {isLoggedIn ? <span className="logged-user">Halo, {userName} <small>@{userUsername}</small></span> : <button className="login-trigger" onClick={openLogin}>Masuk</button>}
-            <button className="header-cta" onClick={startQuiz}>Mulai asesmen <ArrowRight size={16} /></button>
+            {isLoggedIn ? <><span className="logged-user">Halo, {userName} <small>@{userUsername}</small></span><button className="logout-button" onClick={handleLogout} aria-label="Keluar dari akun"><LogOut size={14} /><span>Keluar</span></button></> : <button className="login-trigger" onClick={openLogin}>Masuk</button>}
+            {view !== 'quiz' && <button className="header-cta" onClick={startQuiz}>{hasProgress ? 'Lanjutkan survei' : 'Mulai asesmen'} <ArrowRight size={16} /></button>}
             <button className="menu-button" onClick={() => setMobileMenuOpen((open) => !open)} aria-label="Buka menu">
               {mobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
             </button>
@@ -598,8 +669,8 @@ function App() {
                 <h1>Temukan ruang berkembang yang <em>sesuai dengan diri Anda.</em></h1>
                 <p className="hero-description">Jawab beberapa pertanyaan singkat mengenai minat, gaya belajar, dan kecenderungan Anda. Dapatkan rekomendasi UKM yang paling sesuai untuk mendukung langkah awal Anda di kampus.</p>
                 <div className="hero-actions">
-                  <button className="button-primary" onClick={startQuiz}>Mulai eksplorasi <ArrowRight size={18} /></button>
-                  <a className="text-link" href="#pilihan-ukm">Lihat pilihan UKM <ChevronRight size={17} /></a>
+                  <button className="button-primary" onClick={startQuiz}>{hasProgress ? 'Lanjutkan survei' : 'Mulai eksplorasi'} <ArrowRight size={18} /></button>
+                  <a className="text-link" href="#pilihan-ukm" onClick={(event) => { event.preventDefault(); goToSection('pilihan-ukm'); }}>Lihat pilihan UKM <ChevronRight size={17} /></a>
                 </div>
                 <div className="hero-proof"><div className="avatar-stack"><span>RA</span><span>FA</span><span>NA</span></div><span>Mahasiswa baru lainnya juga sedang menemukan komunitas yang sesuai.</span></div>
               </div>
@@ -652,7 +723,7 @@ function App() {
 
       {view === 'quiz' && <main className="quiz-page"><div className="container quiz-container"><div className="quiz-top"><button className="back-button" onClick={previousQuestion}><ArrowLeft size={17} /> Kembali</button><div className="quiz-meta"><span>MENEMUKAN UKM ANDA</span><span className="quiz-user">Dikerjakan oleh: {userName} (@{userUsername})</span><span>{String(currentQuestion + 1).padStart(2, '0')} / {String(questions.length).padStart(2, '0')}</span></div></div><div className="progress-track"><span style={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }} /></div><div className="quiz-layout"><div className="quiz-intro"><span className="eyebrow-label">{question.eyebrow}</span><h1>{question.title}</h1><p>{question.description}</p><div className="quiz-side-note"><Sparkles size={17} /><span>Jawablah berdasarkan diri Anda saat ini, bukan berdasarkan harapan orang lain.</span></div>{currentQuestion < 6 && <div className="quiz-disclaimer"><ShieldCheck size={15} /><span>Bagian ini adalah psikotes reflektif ringan untuk membantu pemetaan UKM, bukan diagnosis psikologis.</span></div>}</div><div className="options-panel"><div className="option-list">{question.options.map((option, index) => { const Icon = option.icon; const isSelected = selectedOption === option.id; return <button className={`quiz-option ${isSelected ? 'selected' : ''}`} key={option.id} onClick={() => chooseOption(option.id)}><span className="option-number">0{index + 1}</span><span className="option-icon"><Icon size={21} /></span><span className="option-copy"><strong>{option.label}</strong><small>{option.detail}</small></span><span className="option-check">{isSelected && <Check size={16} />}</span></button>; })}</div><div className="quiz-footer"><span>{selectedOption ? 'Pilihan Anda telah tersimpan.' : 'Pilih satu jawaban untuk melanjutkan.'}</span><button className="button-primary" disabled={!selectedOption} onClick={nextQuestion}>{currentQuestion === questions.length - 1 ? 'Lihat hasil rekomendasi' : 'Lanjutkan'} <ArrowRight size={17} /></button></div></div></div></div></main>}
 
-      {view === 'result' && <main className="result-page"><div className="result-hero"><div className="container result-heading"><span className="eyebrow-pill"><span className="pulse-dot" /> Profil UKM Anda telah dianalisis</span><h1>Ruang yang sesuai<br /><em>menanti langkah Anda.</em></h1><p>Hasil ini menggabungkan profil psikotes reflektif dan minat Anda untuk menemukan tiga UKM atau UKK yang paling selaras dengan potensi serta cara Anda berkembang.</p><div className="result-user">Survei dikerjakan oleh <strong>{userName}</strong> <span>(@{userUsername})</span></div><div className="result-summary"><span><strong>{questions.length}</strong> jawaban dianalisis</span><span className="summary-separator" /><span><strong>25</strong> UKM/UKK dipertimbangkan</span></div></div></div><div className="container result-content"><div className="result-list">{rankedResults.slice(0, 3).map((result, index) => { const category = categories.find((item) => item.id === result.ukm.category); const Icon = category?.icon ?? Compass; const match = result.match; return <article className={`result-card rank-${index + 1}`} key={result.ukm.id}><div className="result-rank">0{index + 1}</div><div className={`result-icon ${category?.tone ?? 'navy'}`}><Icon size={26} /></div><div className="result-details"><div className="result-card-label">REKOMENDASI {index === 0 ? 'UTAMA' : 'ALTERNATIF'}</div><h2>{result.ukm.name}</h2><span className="result-category">{category?.label}</span><p>{result.ukm.description}</p><div className="result-reason"><strong>Kenapa masuk Top 3</strong><p>{getMatchReason(result.ukm, answers, index)}</p></div><div className="keyword-row">{result.ukm.keywords.map((keyword) => <span key={keyword}>{keyword}</span>)}</div></div><div className="match-score"><strong>{match}%</strong><span>kecocokan</span><div className="match-bar"><span style={{ width: `${match}%` }} /></div></div></article>; })}</div><aside className="result-aside"><div className="aside-card"><span className="eyebrow-label">CATATAN KECIL</span><h3>Rekomendasi ini merupakan titik awal, bukan batas pilihan.</h3><p>Hadiri kegiatan penerimaan anggota, berdiskusilah dengan anggota UKM, kemudian kenali suasananya secara langsung. Anda dapat memilih lebih dari satu UKM.</p><div className="aside-line" /><span className="aside-signature">temu — untuk mendukung langkah awal Anda</span></div><button className="button-primary full-width" onClick={startQuiz}><RotateCcw size={17} /> Ulangi tes</button><button className="button-outline full-width" onClick={backToHome}>Lihat seluruh UKM <ArrowRight size={17} /></button></aside></div></main>}
+      {view === 'result' && <main className="result-page"><div className="result-hero"><div className="container result-heading"><span className="eyebrow-pill"><span className="pulse-dot" /> Profil UKM Anda telah dianalisis</span><h1>Ruang yang sesuai<br /><em>menanti langkah Anda.</em></h1><p>Hasil ini menggabungkan profil psikotes reflektif dan minat Anda untuk menemukan tiga UKM atau UKK yang paling selaras dengan potensi serta cara Anda berkembang.</p><div className="result-user">Survei dikerjakan oleh <strong>{userName}</strong> <span>(@{userUsername})</span></div><div className="result-summary"><span><strong>{questions.length}</strong> jawaban dianalisis</span><span className="summary-separator" /><span><strong>25</strong> UKM/UKK dipertimbangkan</span></div></div></div><div className="container result-content"><div className="result-list">{rankedResults.slice(0, 3).map((result, index) => { const category = categories.find((item) => item.id === result.ukm.category); const Icon = category?.icon ?? Compass; const match = result.match; return <article className={`result-card rank-${index + 1}`} key={result.ukm.id}><div className="result-rank">0{index + 1}</div><div className={`result-icon ${category?.tone ?? 'navy'}`}><Icon size={26} /></div><div className="result-details"><div className="result-card-label">REKOMENDASI {index === 0 ? 'UTAMA' : 'ALTERNATIF'}</div><h2>{result.ukm.name}</h2><span className="result-category">{category?.label}</span><p>{result.ukm.description}</p><div className="result-reason"><strong>Kenapa masuk Top 3</strong><p>{getMatchReason(result.ukm, answers, index)}</p></div><div className="keyword-row">{result.ukm.keywords.map((keyword) => <span key={keyword}>{keyword}</span>)}</div></div><div className="match-score"><strong>{match}%</strong><span>kecocokan</span><div className="match-bar"><span style={{ width: `${match}%` }} /></div></div></article>; })}</div><aside className="result-aside"><div className="aside-card"><span className="eyebrow-label">CATATAN KECIL</span><h3>Rekomendasi ini merupakan titik awal, bukan batas pilihan.</h3><p>Hadiri kegiatan penerimaan anggota, berdiskusilah dengan anggota UKM, kemudian kenali suasananya secara langsung. Anda dapat memilih lebih dari satu UKM.</p><div className="aside-line" /><span className="aside-signature">temu — untuk mendukung langkah awal Anda</span></div><button className="button-primary full-width" onClick={handleDownloadPdf}><Download size={17} /> Unduh hasil (PDF)</button><button className="button-outline full-width" onClick={startQuiz}><RotateCcw size={17} /> Ulangi tes</button><button className="button-outline full-width" onClick={backToHome}>Lihat seluruh UKM <ArrowRight size={17} /></button></aside></div></main>}
 
       <footer className="site-footer"><div className="container footer-inner"><div className="footer-brand"><span className="brand-mark"><Compass size={17} /></span><span><strong>temu</strong> <small>UKM UIN SGD</small></span></div><span>Untuk langkah awal Anda di kampus.</span><span>© 2026 Temu UKM</span></div></footer>
     </div>
